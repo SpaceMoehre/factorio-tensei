@@ -1692,7 +1692,13 @@ function groupRoutes(ctx, instances, laneCapacity) {
     const along = base.items.reduce((sum, i) => sum + i.rate, 0)
       / Math.max(1e-9, base.items.filter(i => base.consumers.some(step => plan[step].inputs.some(x => x.name === i.item))).reduce((sum, i) => sum + i.rate, 0));
     // (A belt balancer wants all its belts bring, ADR 0092.)
-    const wantOf = g => (g.into !== undefined ? 0 : g.consumers.length && (base.sink !== 'side-output' || base.sorted) && !g.consumers.every(c => plan[c.inst.step].balancer) ? wants(g.consumers) * along : null);
+    // (And what is tapped off it into the steps taking it before them, each belt its part: Py's
+    // quenching's coke fuelling the redhot coke, the rest gasified, ADR 0134.)
+    // (Only an item its consumers take too, on a belt none of which goes on to the train.)
+    const tappedOff = base.sink !== null ? 0 : ctx.routes.filter(r => r.loop?.from === base.source && base.items.some(i => i.item === r.items[0].item)
+      && base.consumers.some(step => plan[step].inputs.some(x => x.name === r.items[0].item))).reduce((sum, r) => sum + r.items[0].rate, 0);
+    const withTaps = g => (tappedOff > 0 ? 1 + tappedOff / Math.max(1e-9, wants(consumers)) : 1) * wants(g.consumers);
+    const wantOf = g => (g.into !== undefined ? 0 : g.consumers.length && (base.sink !== 'side-output' || base.sorted) && !g.consumers.every(c => plan[c.inst.step].balancer) ? withTaps(g) * along : null);
     // What each belt of an option delivers: its producers' machines through its lanes, joined by
     // its splitters (with `joins`) or each going straight on.
     const deliver = (option, joins) => pathFlow({

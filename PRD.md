@@ -85,6 +85,10 @@ v2 routed every belt of every Sub-Block for every candidate, so a big chain took
 - **Default modules:** a Recipe Selection that names no modules plans with the step's default ones (a Py farm full of its first plant or animal), as the app starts it.
 - **Unchanged:** planning, flows, routes and Belt Merge rules, validity rules, the simulation (lane capacities now come from the routed Modules), blueprint encoding, the map.
 
+## v119: A byproduct of a recipe on the way (implemented)
+
+An item made by the recipe a step on the way here runs is that step's byproduct, not a second step; a solid a General Use takes all of, from Goals' steps, goes first to a step that would bring it by train, the Use the rest; a belt tapped before its consumers is planned to bring the tap's too. Py coal dust + gasified coke: no layout → 415.97/min, valid, starving 0 (ADR 0134).
+
 ## v117: Tapped belts end in a taker (implemented)
 
 A belt every product of which is tapped off, nothing left for the train, goes into one of its takers itself (its share of what that takes, out of the Dependency Order), the others filtered off before it, instead of running on to the train empty with the items split off shown on it; not into a ring. Py tin plate: 6 → 4 splitters, tin belts to the train 3 → 1; Py advanced circuits in 116²: 60 → 69.37/min. ADR 0132.

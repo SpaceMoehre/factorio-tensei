@@ -315,8 +315,11 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
     if (!isGoal && !makeHere.has(item)) return toTrain(item, selection ? 'import' : 'no recipe');
     // (One a step makes already by the recipe chosen for it is that step's byproduct, not a second
     // step of it: fed back from it as one not made here, the train bringing the rest. Two steps of
-    // one recipe each supplying the other what it makes are no system of rates, ADR 0130.)
-    if (!isGoal && selection && [...steps.values()].some(s => s.selection.recipe === selection.recipe && productsFor(s.selection).some(p => p.name === item))) return toTrain(item, 'import');
+    // one recipe each supplying the other what it makes are no system of rates, ADR 0130. A step on
+    // the way here too: Py's coke, the redhot coke's fuel, by the quenching its Goal's step runs,
+    // ADR 0134.)
+    const runs = [...steps.values(), ...[...onPath].map(p => ({ selection: selectionFor(p) }))];
+    if (!isGoal && selection && runs.some(s => s.selection?.recipe === selection.recipe && productsFor(s.selection).some(p => p.name === item))) return toTrain(item, 'import');
     if (!selection) {
       if (isGoal) throw new Error(index !== recipeOptions(catalog) && recipeOptions(catalog).producers.has(item) ? `nothing the science packs and TURD upgrades chosen unlock makes “${item}”` : `no recipe and building can produce “${item}”`);
       return toTrain(item, 'no recipe');
@@ -482,6 +485,17 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
   // What a fluid fed back to some only (`takers`) is taken of by them, at the rates.
   const takenAt = s => s.takers.reduce((sum, k) => sum + ingredientsOf(k).filter(i => i.name === s.item).reduce((t, i) => t + i.amount, 0) * rates[at.get(k)] / perCraft[at.get(k)], 0);
   supplies.forEach(s => supply(s, 1));
+  // A solid a General Use takes all of, from Goals' steps, that a step would bring by train: that
+  // step takes it first, the Use the rest (a byproduct before the train: Py's redhot coke fuelled
+  // by the quenching's coke, the rest gasified, ADR 0134). Its row less what each takes.
+  let first = [...used].flatMap(([key, u]) => {
+    if (!u.sources || (u.share ?? 1) < 1 || !u.sources.every(k => goals.some(g => g.item === k)) || trainInputs.get(u.item)?.reason !== 'import') return [];
+    const taken = k => ingredientsOf(k).filter(i => i.name === u.item && i.type === 'item').reduce((sum, i) => sum + i.amount, 0);
+    const takers = keys.filter(k => k !== key && stepOf(k).byTrain.has(u.item) && taken(k) > 0);
+    return takers.length ? [{ key, u, row: takers.map(k => [at.get(k), taken(k) / perCraft[at.get(k)] / taken(key) * perCraft[at.get(key)]]) }] : [];
+  });
+  const yields = (f, sign) => { for (const [k, v] of f.row) a[at.get(f.key)][k] -= sign * v; };
+  first.forEach(f => yields(f, 1));
   let rates;
   for (;;) {
     rates = loops.length || used.size || supplies.length ? solve(a, goal)?.map(r => Math.round(r * 1e9) / 1e9) : consumersFirst(a, goal);
@@ -504,7 +518,11 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
       supply(s, 1);
     }
     if (over.length) continue;
-    if (!off.length) break;
+    // (More taken first than there is: by train as before.)
+    const short = first.filter(f => !rates || !(rates[at.get(f.key)] > 1e-6));
+    short.forEach(f => yields(f, -1));
+    first = first.filter(f => !short.includes(f));
+    if (!off.length && !short.length) break;
     // (A solid one covering all its step makes: that step is not needed, ADR 0131.)
     for (const s of off) if (rates && s.type === 'item' && !s.valve && !(rates[at.get(s.item)] > 1e-6) && !goals.some(g => g.item === s.item)) idle.add(s.item);
     off.forEach(s => supply(s, -1));
@@ -554,9 +572,12 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
     const fluid = taken.type === 'fluid';
     // (A General Use taking a share of it: the rest from its belt, every source's on it already,
     // each source its own part of what is taken, ADR 0126.)
-    const pooled = !fluid && [...used.values()].find(u => u.sources && u.item === item && (u.share ?? 1) < 1 && !takers.includes(useKey(EVERY, item)));
+    // (Or one the steps take first, ADR 0134: each source's part of what they take.)
+    const ahead = first.find(f => f.u.item === item)?.u;
+    const pooled = !fluid && (ahead ?? [...used.values()].find(u => u.sources && u.item === item && (u.share ?? 1) < 1 && !takers.includes(useKey(EVERY, item))));
     if (pooled) {
-      const spare = pooled.sources.map(k => ({ key: k, rate: (1 - pooled.share) * makes(k, item) * ratesOf(k) }));
+      const supplied = pooled.sources.reduce((sum, k) => sum + makes(k, item) * ratesOf(k), 0);
+      const spare = pooled.sources.map(k => ({ key: k, rate: (ahead ? input.rate / supplied : 1 - pooled.share) * makes(k, item) * ratesOf(k) }));
       const total = spare.reduce((sum, m) => sum + m.rate, 0);
       if (total >= input.rate * (1 - 1e-6)) {
         trainInputs.delete(item);

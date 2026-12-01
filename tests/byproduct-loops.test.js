@@ -80,3 +80,33 @@ test('byproducts joined in a loop lay out: nothing starving, none by train', () 
   assert.equal(found.score.loopsByTrain, 0, 'an isotope by train');
   assertValid(found.block, shipped, logistics);
 });
+
+// Py's coal dust off the coke quenching, its coke gasified (ADR 0134): the redhot coke's fuel,
+// coke of the quenching the Goal's step runs, is no second step of it, and comes off its coke
+// before the Use takes the rest; that belt brings the fuel tapped off it too.
+const gasified = () => expandChain([{ item: 'coal-dust', rate: 30 }], shipped, {
+  made: ['redhot-coke', 'coke'], logistics: { ...logistics, fuel: 'coke', belt: 'fast-transport-belt' },
+  selections: { 'coal-dust': { recipe: 'quench-redcoke', building: '' }, coke: { recipe: 'quench-redcoke', building: '' }, 'redhot-coke': { recipe: 'redhot-coke', building: '' } },
+  uses: [{ item: 'coke', recipe: 'coal-gas-from-coke' }],
+  sciencePacks: choices.sciencePacks,
+});
+
+test('a step\'s fuel made by a recipe the way to it runs: its byproduct, before a Use\'s and the train\'s', () => {
+  const chain = gasified();
+  const entries = /** @type {any[]} */ (chain.entries);
+  assert.equal(entries.filter(e => e.selection.recipe === 'quench-redcoke').length, 1);
+  assert.ok(!chain.trainInputs.some(t => t.item === 'coke'), 'coke by train');
+  const [fuel] = chain.recycled.filter(r => r.item === 'coke');
+  assert.ok(fuel.into.includes('redhot-coke'));
+  // (What the Use takes: what the fuel leaves of it.)
+  const quench = entries.find(e => e.goal.item === 'coal-dust').goal.rate;
+  const use = entries.find(e => e.use?.key === '* > coke').goal.rate;
+  const made = quench * 30 / 4;
+  assert.ok(Math.abs(made - fuel.rate - use) < 1e-6 * made, `${made} - ${fuel.rate} != ${use}`);
+});
+
+test('a belt feeding a tap before its consumers brings both: nothing starving', () => {
+  const run = search(gasified().entries, shipped, { ...logistics, fuel: 'coke', belt: 'fast-transport-belt' }, { seed: 1, maxCandidates: 12 });
+  const step = run.next();
+  assert.equal(step.value?.score.starving, 0);
+});

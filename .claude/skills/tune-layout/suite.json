@@ -616,6 +616,28 @@
         "entities": 1799,
         "hash": "932b45443019"
       }
+    },
+    {
+      "name": "coal-dust-116",
+      "file": "coal-dust-116.json",
+      "what": "Py coal dust off the coke quenching among 32 poles, 116²: the redhot coke's fuel the quenching's own coke, tapped off before the gasification's Use; no second quench step",
+      "K": 20,
+      "tier": "full",
+      "timeout": 1800,
+      "result": {
+        "secs": 95.1,
+        "tries": 13,
+        "rate": 351,
+        "machines": 8,
+        "failure": null,
+        "delivered": 351,
+        "valid": true,
+        "starving": 0,
+        "riding": 0,
+        "bounds": "107x104",
+        "entities": 2702,
+        "hash": "27f85571d16a"
+      }
     }
   ]
 }
