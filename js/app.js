@@ -495,14 +495,20 @@ function drawChain() {
   try {
     chain = goals.length ? expandChain(goals, catalog, { ...chosen, logistics }) : null;
   } catch (e) {
-    chain = { error: e.message };
+    chain = { error: e.message, culprits: e.culprits ?? [] };
   }
   const list = $('chain');
   if (!chain || chain.error) {
     chainRows.clear();
     // (Byproduct Uses that do not balance: the button decides them anew, ADR 0126.)
     const fix = chain?.error && /Byproduct Uses/.test(chain.error) ? [el('div', { className: 'train-head' }, processButton())] : [];
-    list.replaceChildren(el('p', { className: 'hint', textContent: chain?.error ?? 'Add a goal to see how it is made.' }), ...fix, ...(processNote ? [el('p', { className: 'hint', textContent: processNote })] : []));
+    // (The chain's rows gone with it: each Use it balances without removable here, ADR 0133.)
+    const removes = (chain?.culprits ?? []).map(u => {
+      const b = el('button', { type: 'button', className: 'swap', textContent: `Remove ${label(u.item).toLowerCase()} → ${label(u.recipe).toLowerCase()}` });
+      b.addEventListener('click', () => { state.uses = state.uses.filter(v => !(v.item === u.item && v.recipe === u.recipe && v.from === u.from)); renderChain(); save(); });
+      return el('div', { className: 'train-head' }, b);
+    });
+    list.replaceChildren(el('p', { className: 'hint', textContent: chain?.error ?? 'Add a goal to see how it is made.' }), ...removes, ...fix, ...(processNote ? [el('p', { className: 'hint', textContent: processNote })] : []));
     return;
   }
   const rows = [];
@@ -561,6 +567,13 @@ function drawChain() {
     const seen = byproducts.get(b.item);
     if (seen) Object.assign(seen, { rate: seen.rate + b.rate, from: [...seen.from, b.from] });
     else byproducts.set(b.item, { item: b.item, type: b.type, rate: b.rate, from: [b.from], recipes: b.recipes });
+  }
+  for (const u of chain.leftOut ?? []) {
+    row(`left-out:${u.item}:${u.recipe}`, JSON.stringify(['left-out', u.item, u.recipe]), () => {
+      const b = el('button', { type: 'button', className: 'swap', textContent: 'Remove' });
+      b.addEventListener('click', () => { state.uses = state.uses.filter(v => !(v.item === u.item && v.recipe === u.recipe && (v.from == null || v.from === EVERY))); renderChain(); save(); });
+      return el('div', { className: 'train-head' }, el('p', { className: 'hint', textContent: `Left out: ${label(u.item).toLowerCase()} → ${label(u.recipe).toLowerCase()}. That step is fed it already; taking all of it would never balance.` }), b);
+    });
   }
   if (byproducts.size) {
     row('byproduct-head', JSON.stringify(['byproduct-head', state.goals[0]?.item, processNote]), () => el('div', { className: 'train-head' }, el('span', { textContent: 'Leaves by train' }), processButton()));

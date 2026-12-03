@@ -93,6 +93,10 @@ Where no Count fits yet, Filling goes down to a fortieth of a machine, not a qua
 
 An item made by the recipe a step on the way here runs is that step's byproduct, not a second step; a solid a General Use takes all of, from Goals' steps, goes first to a step that would bring it by train, the Use the rest; a belt tapped before its consumers is planned to bring the tap's too. Py coal dust + gasified coke: no layout → 415.97/min, valid, starving 0 (ADR 0134).
 
+## v118: Uses a step is fed already (implemented)
+
+A chain no rates balance leaves out a General Use of a solid by a recipe a step runs, which that step is fed all it takes of without it (Py u-238 back into uranium fuel cells: 720/min by train instead of an error), saying so with a button removing it. The balance error has a button removing each Use it balances without. ADR 0133.
+
 ## v117: Tapped belts end in a taker (implemented)
 
 A belt every product of which is tapped off, nothing left for the train, goes into one of its takers itself (its share of what that takes, out of the Dependency Order), the others filtered off before it, instead of running on to the train empty with the items split off shown on it; not into a ring. Py tin plate: 6 → 4 splitters, tin belts to the train 3 → 1; Py advanced circuits in 116²: 60 → 69.37/min. ADR 0132.

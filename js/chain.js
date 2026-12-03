@@ -145,6 +145,7 @@ export function recipeOptions(catalog, sciencePacks = null, turds = null) {
 // taking it back, rate }), and the Byproducts ({ from, item, type, rate, recipes: those taking
 // it }: what a step makes besides its item, a Byproduct Use's every product, but those used).
 // Loops that take more of their items than they make come by train instead, as fluids do.
+// `leftOut`: the Uses left out to balance it, where any were (ADR 0133).
 export function expandChain(goals, catalog, options = {}) {
   // A step all of whose item a Byproduct Use's (or a step's byproduct) would cover is not made
   // here: its item comes from that one as a Recycled Byproduct, the spare leaving by train,
@@ -167,11 +168,25 @@ export function expandChain(goals, catalog, options = {}) {
   // back grows without end. Said with the Uses the chain balances without (ADR 0126).
   const uses = options.uses ?? [];
   const index = options.index ?? recipeOptions(catalog, options.sciencePacks ?? null, options.turds ?? null);
+  // A General Use of a solid by a recipe a step runs, which that step is fed all it takes of
+  // without it, is left out (`leftOut`): a step of its own taking all of it would only make more of
+  // what the step makes already (Py's u-238 back into the fuel cells it is recycled into, ADR 0133).
+  // (One Use at a time, not in the tries themselves: no search through every set of them.)
+  for (const u of options.oneOut ? [] : uses) {
+    if ((u.from != null && u.from !== EVERY) || catalog.recipes[u.recipe]?.ingredients.find(i => i.name === u.item)?.type !== 'item') continue;
+    let without;
+    try { without = expandChain(goals, catalog, { ...options, index, uses: uses.filter(v => v !== u), oneOut: true }); } catch { continue; }
+    const fed = !without.trainInputs.some(t => t.item === u.item)
+      && without.entries.some(e => !e.use && e.selection.recipe === u.recipe && without.recycled.some(r => r.item === u.item && r.into.includes(e.goal.item)));
+    if (fed) return { ...without, leftOut: [u] };
+  }
+  // (A try without one Use only tells whether it balances.)
+  if (options.oneOut) throw new Error('no rates balance this chain');
   const culprits = uses.filter(u => expand(goals, catalog, { ...options, index, uses: uses.filter(v => v !== u) }, true));
   const named = u => `${displayName(u.item)} by ${displayName(u.recipe)}`;
-  throw new Error(culprits.length
+  throw Object.assign(new Error(culprits.length
     ? `no rates balance this chain: the Byproduct Uses feed back more than they take (each takes all of its item, its recipe's other ingredients by train); without the Use of ${culprits.map(named).join(' or ')} it balances`
-    : 'no rates balance this chain: its Recipe Loops and Byproduct Uses feed back more than they take');
+    : 'no rates balance this chain: its Recipe Loops and Byproduct Uses feed back more than they take'), { culprits });
 }
 
 // Where a fluid fed back covers all its takers take (or more), what makes up the rest still

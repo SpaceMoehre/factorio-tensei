@@ -87,3 +87,19 @@ test('Byproduct Uses feeding back more than they take: an error naming the Use, 
   assert.throws(() => expandChain([{ item: 'pu-238', rate: 60 }], shipped, { ...options, uses }), /no rates balance this chain.*without the Use of Pu 242 by Plutonium shuffle 3 it balances/);
   assert.ok(expandChain([{ item: 'pu-238', rate: 60 }], shipped, { ...options, uses: uses.slice(0, 3) }).entries.length);
 });
+
+// Py's u-238 is recycled into the fuel cells taking it, the spare by train; a General Use of it
+// by their recipe made a second step taking all of it, each of its cells' u-235 bringing more
+// u-238 than they take: no rates balanced. Left out, the step fed already (ADR 0133).
+test('a General Use of a solid by a recipe a step runs, fed to it already: left out', () => {
+  const goals = [{ item: 'uranium-fuel-cell', rate: 60 }];
+  const options = { made: ['u-235'], selections: { 'u-235': { recipe: 'split-yellowcake', building: '' } } };
+  const use = { item: 'u-238', recipe: 'uranium-fuel-cell' };
+  const chain = expandChain(goals, shipped, { ...options, uses: [use] });
+  assert.deepEqual(chain.leftOut, [use]);
+  const { leftOut, ...rest } = chain;
+  assert.deepEqual(rest, expandChain(goals, shipped, options));
+  assert.equal(chain.entries.filter(e => e.selection.recipe === 'uranium-fuel-cell').length, 1);
+  const left = chain.byproducts.filter(b => b.item === 'u-238').reduce((sum, b) => sum + b.rate, 0);
+  assert.ok(Math.abs(left - 720) < 1e-6, `${left} u-238 by train`);
+});
