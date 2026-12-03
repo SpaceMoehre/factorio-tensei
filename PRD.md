@@ -85,6 +85,10 @@ v2 routed every belt of every Sub-Block for every candidate, so a big chain took
 - **Default modules:** a Recipe Selection that names no modules plans with the step's default ones (a Py farm full of its first plant or animal), as the app starts it.
 - **Unchanged:** planning, flows, routes and Belt Merge rules, validity rules, the simulation (lane capacities now come from the routed Modules), blueprint encoding, the map.
 
+## v120: Filling below a quarter machine (implemented)
+
+Where no Count fits yet, Filling goes down to a fortieth of a machine, not a quarter (maximize.js planner; Py oleochemicals 116²: none fit → 656.25/min; ADR 0135).
+
 ## v119: A byproduct of a recipe on the way (implemented)
 
 An item made by the recipe a step on the way here runs is that step's byproduct, not a second step; a solid a General Use takes all of, from Goals' steps, goes first to a step that would bring it by train, the Use the rest; a belt tapped before its consumers is planned to bring the tap's too. Py coal dust + gasified coke: no layout → 415.97/min, valid, starving 0 (ADR 0134).

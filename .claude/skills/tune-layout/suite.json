@@ -638,6 +638,28 @@
         "entities": 2702,
         "hash": "27f85571d16a"
       }
+    },
+    {
+      "name": "oleochemicals-116",
+      "file": "oleochemicals-116.json",
+      "what": "Py oleochemicals 60/min among 32 poles, 116²: the rennea plantation needs 45 machines at one oleochemicals machine and nothing fits down to a quarter; only below it does a layout stand",
+      "K": 20,
+      "tier": "full",
+      "timeout": 1800,
+      "result": {
+        "secs": 29.4,
+        "tries": 12,
+        "rate": 562.5,
+        "machines": 1,
+        "failure": null,
+        "delivered": 562.5,
+        "valid": true,
+        "starving": 0,
+        "riding": 0,
+        "bounds": "109x110",
+        "entities": 1911,
+        "hash": "4e7e02bbb213"
+      }
     }
   ]
 }

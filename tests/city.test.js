@@ -951,8 +951,9 @@ test('a search for a layout without Starvation ends as soon as a Sub-Block canno
 // The same slow inserters: no small-parts factory without Starvation, so Maximize lays out ones
 // that starve and keeps the one that delivers most (each Sub-Block short of an input running as
 // much slower), saying how much (ADR 0057).
+// (Inserters 64 times slower: with 8 a tenth of a machine fit without Starvation once Filling went below a quarter, ADR 0135.)
 test('Maximize where nothing fits without Starvation: the layout that starves and delivers most', () => {
-  const slow = { ...pyCatalog, inserters: Object.fromEntries(Object.entries(pyCatalog.inserters).map(([k, v]) => [k, { ...v, rotationSpeed: v.rotationSpeed / 8 }])) };
+  const slow = { ...pyCatalog, inserters: Object.fromEntries(Object.entries(pyCatalog.inserters).map(([k, v]) => [k, { ...v, rotationSpeed: v.rotationSpeed / 64 }])) };
   const site = siteOf({ area: { x: 0, y: 0, w: 80, h: 80 }, fixtures: [] }, 2);
   const run = maximize([{ item: 'small-parts-01', rate: 600 }], slow, logistics, { made: pyItems.slice(1), selections: pySelections, site, maxCandidates: 4, annexes: false });
   let step, found = null;

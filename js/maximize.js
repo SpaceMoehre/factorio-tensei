@@ -1015,7 +1015,9 @@ export function planner(goals, catalog, logistics, { made = [], selections = {},
     const rate = n => goalsFor(n)[0].rate;
     // (With few machines, down to a tenth of those that fit: a quarter of 1.3 RHEs is a fifth
     // of the rate, ADR 0072.)
-    const finest = least < 1 && lo > 0 ? Math.min(least, lo / FINEST) : least;
+    // (Where none fit yet, below the quarter machine too, a tenth of it: a goal's rate may be a
+    // fortieth of a machine's, ADR 0135.)
+    const finest = least < 1 ? (lo > 0 ? Math.min(least, lo / FINEST) : least / FINEST) : least;
     for (; fill >= finest; fill /= 2) {
       // (No fewer than one: whole machines.)
       const more = least < 1 ? fill : Math.floor(fill);
