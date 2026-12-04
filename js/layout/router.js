@@ -159,7 +159,7 @@ function edgeGoal(grid, side) {
   if (side !== 'east') return leaving(grid, W);
   if (grid.outs.length === 1) return leaving(grid, grid.out);
   const each = grid.outs.map(d => leaving(grid, d));
-  return [s => each.some(([at]) => at(s)), (x, y) => Math.min(...each.map(([, to]) => to(x, y)))];
+  return [s => each.some(([at]) => at(s)), (x, y) => leastOf(each, ([, to]) => to(x, y))];
 }
 
 // Leaving the area across its edge on side d: the goal and the distance to it.
@@ -193,7 +193,7 @@ export function routeLink(grid, spec, names) {
   const joining = s => !!joins?.has(`${s.x},${s.y},${s.a}`);
   // ('join': only joining another belt, the nearest of them first.)
   const targets = goal === 'join' ? [...joins ?? []].map(k => k.split(',').map(Number)) : [];
-  const [atEdge, toEdge] = goal === 'join' ? [() => false, (x, y) => GREED * Math.min(...targets.map(([u, v]) => Math.abs(x - u) + Math.abs(y - v)))]
+  const [atEdge, toEdge] = goal === 'join' ? [() => false, (x, y) => GREED * leastOf(targets, ([u, v]) => Math.abs(x - u) + Math.abs(y - v))]
     : typeof goal === 'string' ? edgeGoal(grid, goal) : [null, null];
   const [isGoal, heuristic] = typeof goal === 'string' ? [s => atEdge(s) || joining(s), toEdge]
     : [s => s.x === goal.x && s.y === goal.y && s.a === goal.a, (x, y) => GREED * (Math.abs(x - goal.x) + Math.abs(y - goal.y))];
@@ -402,20 +402,26 @@ function voidStarts(grid, spec) {
   const building = spec.void;
   const [c] = building.fluidBoxes[0].connections;
   const out = [];
+  // (The free tiles once, summed over rectangles: a spot is free where its rectangle holds as many
+  // free tiles as it has, not a scan of its tiles at every spot of the block, ADR 0137.)
+  const { x: ax, y: ay, w: aw, h: ah } = grid.area;
+  const sum = new Int32Array((aw + 1) * (ah + 1));
+  for (let y = 0; y < ah; y++) {
+    for (let x = 0; x < aw; x++) {
+      const free = grid.freeFor(ax + x, ay + y, spec.id) && !grid.pipeBlocked.has(key(ax + x, ay + y)) && !grid.fluidPorts.has(key(ax + x, ay + y));
+      sum[(y + 1) * (aw + 1) + x + 1] = (free ? 1 : 0) + sum[y * (aw + 1) + x + 1] + sum[(y + 1) * (aw + 1) + x] - sum[y * (aw + 1) + x];
+    }
+  }
+  const freeIn = (x, y, w, h) => sum[(y + h - ay) * (aw + 1) + x + w - ax] - sum[(y - ay) * (aw + 1) + x + w - ax] - sum[(y + h - ay) * (aw + 1) + x - ax] + sum[(y - ay) * (aw + 1) + x - ax];
   for (const turn of [N, E, S, W]) {
     const across = turn === E || turn === W;
     const w = across ? building.size.h : building.size.w, h = across ? building.size.w : building.size.h;
     let [rx, ry] = [c.x, c.y];
     for (let k = 0; k < turn / 4; k++) [rx, ry] = [-ry, rx];
     const dir = (c.direction + turn) % 16;
-    const { x: ax, y: ay, w: aw, h: ah } = grid.area;
     for (let y = ay; y + h <= ay + ah; y++) {
       for (let x = ax; x + w <= ax + aw; x++) {
-        let free = true;
-        for (let dx = 0; dx < w && free; dx++) for (let dy = 0; dy < h && free; dy++) {
-          free = grid.freeFor(x + dx, y + dy, spec.id) && !grid.pipeBlocked.has(key(x + dx, y + dy)) && !grid.fluidPorts.has(key(x + dx, y + dy));
-        }
-        if (!free) continue;
+        if (freeIn(x, y, w, h) !== w * h) continue;
         const qx = Math.floor(x + w / 2 + rx + VEC[dir][0]), qy = Math.floor(y + h / 2 + ry + VEC[dir][1]);
         if (!grid.inBounds(qx, qy) || !canPipe(grid, spec, qx, qy)) continue;
         out.push({ x: qx, y: qy, a: dir, sp: { piece: { name: building.name, kind: 'void', route: spec.id, fluid: spec.fluid, x, y, w, h, direction: turn } } });
@@ -540,6 +546,16 @@ function commitLeg(grid, spec, undergroundName, leg, pieces) {
   });
 }
 
+// The least of f over a list, in a loop: Math.min(...list) overflows the stack for a belt tree's thousands of start tiles (ADR 0137).
+function leastOf(list, f) {
+  let least = Infinity;
+  for (const x of list) {
+    const v = f(x);
+    if (v < least) least = v;
+  }
+  return least;
+}
+
 // hopeless(): a cheap check that the goal cannot be reached at all, asked once a leg has taken
 // longer than a direct path would, so a waypoint walled in fails fast instead of spending the
 // whole budget.
@@ -556,7 +572,7 @@ function search(grid, starts, isGoal, heuristic, moves, hopeless = () => false, 
   }
   // A leg that has not found its goal after exploring every tile many times over has none (nor
   // after `most`: a leg that may be tried elsewhere).
-  const distance = Math.min(...starts.map(s => heuristic(s.x, s.y)));
+  const distance = leastOf(starts, s => heuristic(s.x, s.y));
   let budget = Math.min(EXPANSIONS_PER_TILE * grid.area.w * grid.area.h, EXPANSIONS_MAX + EXPANSIONS_PER_STEP * distance, most);
   let check = 200 + 20 * distance;
   while (open.size && budget-- > 0) {

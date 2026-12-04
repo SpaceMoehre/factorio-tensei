@@ -1,0 +1,2338 @@
+{
+  "catalog": "089c8dba8d36",
+  "goals": [
+    {
+      "item": "mechanical-parts-02",
+      "rate": 60
+    }
+  ],
+  "logistics": {
+    "belt": "transport-belt",
+    "pipe": "niobium-pipe-to-ground",
+    "pole": "medium-electric-pole",
+    "inserter": "fast-inserter",
+    "longInserter": "long-handed-inserter",
+    "fuel": "coke",
+    "liquidFuel": "methane",
+    "rightAngle": true,
+    "handSize": 2,
+    "budget": 1000,
+    "circuit": "red",
+    "plainPipe": "niobium-pipe",
+    "fuels": {
+      "biomass": "biomass",
+      "fuelrod": "fuelrod-mk01"
+    },
+    "output": [
+      "left",
+      "up",
+      "right",
+      "down"
+    ],
+    "input": [
+      "left",
+      "up",
+      "right",
+      "down"
+    ]
+  },
+  "made": [
+    "pcb1",
+    "vacuum",
+    "vacuum-tube",
+    "graphite",
+    "clay",
+    "capacitor1",
+    "resistor1",
+    "fungal-substrate",
+    "yaedols-spores",
+    "cytostatics",
+    "artificial-blood",
+    "flutec-pp6",
+    "decalin",
+    "soil",
+    "kicalk-seeds",
+    "cocoon",
+    "equipment-chassi",
+    "bio-sample",
+    "bio-container",
+    "polybutadiene",
+    "carbon-black",
+    "latex",
+    "latex-slab",
+    "creamy-latex",
+    "sodium-alginate",
+    "clean-nexelit",
+    "vrauks-food-01",
+    "wood-seeds",
+    "agar",
+    "saps",
+    "iron-gear-wheel",
+    "copper-cable",
+    "bolts",
+    "iron-stick",
+    "unslimed-iron",
+    "iron-slime",
+    "wood-seedling",
+    "moss",
+    "pure-sand",
+    "powdered-quartz",
+    "molybdenum-sulfide",
+    "molybdenum-pulp",
+    "molybdenum-concentrate",
+    "purest-nitrogen-gas",
+    "molybdenite-pulp",
+    "molybdenite-dust",
+    "crushed-molybdenite",
+    "pressured-air",
+    "moondrop-seeds",
+    "diborane",
+    "casein",
+    "casein-pulp-02",
+    "casein-pulp-01",
+    "casein-mixture",
+    "slacked-lime",
+    "tpa",
+    "liquid-nitrogen",
+    "nitrogen",
+    "molten-titanium",
+    "ti-enriched-dust",
+    "powdered-ti",
+    "grade-4-ti",
+    "grade-3-ti",
+    "grade-1-ti",
+    "sand-casting",
+    "molten-stainless-steel",
+    "carbon-sulfide",
+    "propene",
+    "fiber",
+    "steam",
+    "blood-meal",
+    "lignin",
+    "navens-spore",
+    "fungal-substrate-02",
+    "sb-pulp-01",
+    "sb-dust",
+    "lead-acetate",
+    "sb-crushed",
+    "ethylene-glycol",
+    "eg-si",
+    "pure-trichlorosilane",
+    "p2s5",
+    "fatty-acids",
+    "middle-processed-lard",
+    "vanadium-oxide",
+    "vpulp-precip",
+    "vpulp2",
+    "vpulp1",
+    "blue-liquor",
+    "vanabins",
+    "pressured-water",
+    "benzene",
+    "sweet-syrup",
+    "a-molasse",
+    "redhot-coke",
+    "coarse-coal",
+    "crushed-coal",
+    "gas-bladder",
+    "warmer-stone-brick",
+    "warm-stone-brick",
+    "coke-oven-gas",
+    "trits-pup",
+    "muddy-sludge",
+    "photophore",
+    "nbfe-coating",
+    "copper-coating",
+    "cladded-core",
+    "kevlar-coating",
+    "cladding",
+    "glass-core",
+    "skin-trits",
+    "rotor",
+    "stator",
+    "belt",
+    "psc",
+    "bio-scafold",
+    "bonemeal",
+    "xenogenic-cells",
+    "transport-belt",
+    "water",
+    "transistor",
+    "pcb2",
+    "microchip",
+    "inductor2",
+    "cermet",
+    "ferrite",
+    "crude-cermet",
+    "nisi",
+    "ree-concentrate",
+    "mixed-ores",
+    "phenolicboard",
+    "bakelite",
+    "diode",
+    "capacitor2",
+    "resistor2",
+    "mosfet",
+    "reca",
+    "ree-solution",
+    "gta",
+    "alien-enzymes",
+    "alien-sample-03",
+    "vinyl-acetate",
+    "processed-fatty-acids",
+    "melamine",
+    "green-sic",
+    "ree-slurry",
+    "rare-earth-mud",
+    "rare-earth-dust",
+    "rare-earth-powder",
+    "wood",
+    "caged-auog",
+    "sb-hpo-pu",
+    "concentrated-ti",
+    "high-grade-ti-powder",
+    "purified-ti-pulp",
+    "ti-pulp-03",
+    "bhoddos-spore",
+    "fuelrod-mk01",
+    "plutonium-oxide",
+    "plutonium-peroxide",
+    "lead-container",
+    "purex-concentrate-1",
+    "molten-tin",
+    "tin-dust",
+    "grade-4-tin",
+    "grade-3-tin",
+    "grade-1-tin",
+    "sand",
+    "molten-steel",
+    "molten-iron",
+    "iron-ore-dust",
+    "grade-1-iron",
+    "processed-iron-ore",
+    "sb-pulp-02",
+    "sb-grade-04",
+    "sb-grade-03",
+    "sb-grade-02",
+    "sb-grade-01",
+    "sb-phosphate-2",
+    "sb-phosphate-1",
+    "b-molasse",
+    "zogna-bacteria",
+    "small-lamp",
+    "u-235",
+    "yellow-cake",
+    "u-pulp-03",
+    "coal",
+    "used-nexelit-battery",
+    "u-pulp-02",
+    "u-pulp-01",
+    "powdered-u",
+    "grade-2-u",
+    "grade-1-u",
+    "pu-239",
+    "sporopollenin",
+    "rennea",
+    "rennea-seeds",
+    "coarse",
+    "soda-ash",
+    "organic-solvent",
+    "cumene",
+    "stripped-distillate",
+    "rich-clay",
+    "shaft-mk02",
+    "utility-box-mk02",
+    "electronics-mk02",
+    "al-pulp-01",
+    "powdered-aluminium",
+    "brake-mk02",
+    "controler-mk02",
+    "gearbox-mk02",
+    "fiberboard"
+  ],
+  "selections": {
+    "steam": {
+      "recipe": "electric-boiler-water-to-steam",
+      "building": ""
+    },
+    "copper-cable": {
+      "recipe": "copper-cable",
+      "building": "automated-factory-mk01"
+    },
+    "electronic-circuit": {
+      "recipe": "electronic-circuit-2",
+      "building": ""
+    },
+    "wood": {
+      "recipe": "log-wood",
+      "building": "wpu-mk01"
+    },
+    "fungal-substrate": {
+      "recipe": "fungal-substrate",
+      "building": "automated-factory-mk01"
+    },
+    "yaedols": {
+      "recipe": "yaedols-1",
+      "building": "yaedols-culture-mk01"
+    },
+    "paragen": {
+      "recipe": "cottongut-science-green-seeds",
+      "building": ""
+    },
+    "decalin": {
+      "recipe": "decalin",
+      "building": "chemical-plant-mk01"
+    },
+    "sea-sponge": {
+      "recipe": "sea-sponge-1",
+      "building": ""
+    },
+    "fertilizer": {
+      "recipe": "fertilizer-1",
+      "building": ""
+    },
+    "small-lamp": {
+      "recipe": "small-lamp",
+      "building": "automated-factory-mk01"
+    },
+    "urea": {
+      "recipe": "blood-to-urea",
+      "building": "atomizer-mk01"
+    },
+    "kicalk": {
+      "recipe": "kicalk-1",
+      "building": "kicalk-plantation-mk01",
+      "modules": [
+        {
+          "name": "kicalk-mk02",
+          "count": 20
+        }
+      ]
+    },
+    "cdna": {
+      "recipe": "cdna",
+      "building": "genlab-mk01",
+      "modules": []
+    },
+    "cocoon": {
+      "recipe": "vrauks-cocoon-2",
+      "building": "rc-mk01",
+      "modules": [
+        {
+          "name": "vrauks-mk02",
+          "count": 2
+        }
+      ]
+    },
+    "moss": {
+      "recipe": "Moss-1",
+      "building": "moss-farm-mk01",
+      "modules": [
+        {
+          "name": "moss",
+          "count": 15
+        }
+      ]
+    },
+    "carbon-dioxide": {
+      "recipe": "moondrop-co2",
+      "building": "moondrop-greenhouse-mk01",
+      "modules": [
+        {
+          "name": "moondrop-mk02",
+          "count": 16
+        }
+      ]
+    },
+    "lab-instrument": {
+      "recipe": "lab-instrument",
+      "building": "automated-factory-mk01"
+    },
+    "saps": {
+      "recipe": "sap-01",
+      "building": "sap-extractor-mk01",
+      "modules": [
+        {
+          "name": "sap-tree-mk02",
+          "count": 2
+        }
+      ]
+    },
+    "nexelit-plate": {
+      "recipe": "nexelit-plate-2",
+      "building": ""
+    },
+    "vrauks": {
+      "recipe": "vrauks-2",
+      "building": "vrauks-paddock-mk01",
+      "modules": [
+        {
+          "name": "vrauks-mk02",
+          "count": 10
+        }
+      ]
+    },
+    "wood-seeds": {
+      "recipe": "wood-seeds",
+      "building": "automated-factory-mk01"
+    },
+    "vrauks-food-01": {
+      "recipe": "vrauks-food-01",
+      "building": "automated-factory-mk01"
+    },
+    "small-parts-01": {
+      "recipe": "small-parts-01",
+      "building": "automated-factory-mk01"
+    },
+    "bolts": {
+      "recipe": "bolts",
+      "building": "automated-factory-mk01"
+    },
+    "iron-stick": {
+      "recipe": "iron-stick",
+      "building": "automated-factory-mk01"
+    },
+    "iron-gear-wheel": {
+      "recipe": "iron-gear-wheel",
+      "building": "automated-factory-mk01"
+    },
+    "molten-iron": {
+      "recipe": "molten-iron-06",
+      "building": ""
+    },
+    "unslimed-iron": {
+      "recipe": "unslimed-iron",
+      "building": ""
+    },
+    "gasoline": {
+      "recipe": "gasoline-cellulose",
+      "building": ""
+    },
+    "log": {
+      "recipe": "log5",
+      "building": "fwf-mk01",
+      "modules": [
+        {
+          "name": "tree-mk02",
+          "count": 10
+        }
+      ]
+    },
+    "cellulose": {
+      "recipe": "cellulose-02",
+      "building": ""
+    },
+    "sodium-hydroxide": {
+      "recipe": "py-sodium-hydroxide",
+      "building": "chemical-plant-mk01"
+    },
+    "molten-glass": {
+      "recipe": "glass-3",
+      "building": ""
+    },
+    "sand": {
+      "recipe": "soil-washing",
+      "building": ""
+    },
+    "seaweed": {
+      "recipe": "seaweed-1",
+      "building": "seaweed-crop-mk01",
+      "modules": [
+        {
+          "name": "seaweed-mk03",
+          "count": 10
+        }
+      ]
+    },
+    "nitrogen": {
+      "recipe": "nitrogen",
+      "building": ""
+    },
+    "purest-nitrogen-gas": {
+      "recipe": "purest-nitrogen-gas",
+      "building": ""
+    },
+    "moondrop": {
+      "recipe": "moondrop-1",
+      "building": "moondrop-greenhouse-mk01",
+      "modules": [
+        {
+          "name": "moondrop-mk02",
+          "count": 16
+        }
+      ]
+    },
+    "hydrogen-chloride": {
+      "recipe": "boric-acid-hcl",
+      "building": ""
+    },
+    "ammonia": {
+      "recipe": "ammonia-urea",
+      "building": ""
+    },
+    "plastic-bar": {
+      "recipe": "plastic-from-casein",
+      "building": ""
+    },
+    "casein-mixture": {
+      "recipe": "casein-mixture-02",
+      "building": ""
+    },
+    "water": {
+      "recipe": "offshore-water",
+      "building": ""
+    },
+    "molten-titanium": {
+      "recipe": "molten-titanium-02",
+      "building": ""
+    },
+    "acetone": {
+      "recipe": "propene-to-acetone",
+      "building": ""
+    },
+    "stainless-steel": {
+      "recipe": "hotair-stainless-steel",
+      "building": ""
+    },
+    "carbon-sulfide": {
+      "recipe": "carbon-sulfide",
+      "building": ""
+    },
+    "fiber": {
+      "recipe": "fiber",
+      "building": ""
+    },
+    "raw-fiber": {
+      "recipe": "kicalk-fiber",
+      "building": ""
+    },
+    "phenol": {
+      "recipe": "phenol-02",
+      "building": ""
+    },
+    "fiberboard": {
+      "recipe": "fiberboard-mk02",
+      "building": ""
+    },
+    "navens": {
+      "recipe": "navens-1",
+      "building": ""
+    },
+    "fatty-acids": {
+      "recipe": "oleochemicals-to-fatty-acids",
+      "building": ""
+    },
+    "silicon-wafer": {
+      "recipe": "silicon-wafer",
+      "building": "automated-factory-mk01"
+    },
+    "anthraquinone": {
+      "recipe": "anthraquinone-from-naphthalene",
+      "building": ""
+    },
+    "vpulp-precip": {
+      "recipe": "vpulp-precip",
+      "building": ""
+    },
+    "vanadium-oxide": {
+      "recipe": "vpulp3",
+      "building": ""
+    },
+    "p2s5": {
+      "recipe": "p2s5-2",
+      "building": ""
+    },
+    "coalbed-gas": {
+      "recipe": "minor-extract-gas-from-coalbed-3",
+      "building": ""
+    },
+    "benzene": {
+      "recipe": "btx-to-benzene",
+      "building": ""
+    },
+    "coke": {
+      "recipe": "quench-redcoke",
+      "building": ""
+    },
+    "hot-air": {
+      "recipe": "warmer-air-2",
+      "building": ""
+    },
+    "trits": {
+      "recipe": "trits-1",
+      "building": ""
+    },
+    "cladded-core": {
+      "recipe": "cladded-core",
+      "building": "automated-factory-mk01"
+    },
+    "nbfe-coating": {
+      "recipe": "nbfe-coating",
+      "building": "automated-factory-mk01"
+    },
+    "glass-core": {
+      "recipe": "hotair-glass-core",
+      "building": ""
+    },
+    "rotor": {
+      "recipe": "rotor",
+      "building": "automated-factory-mk01"
+    },
+    "stator": {
+      "recipe": "stator",
+      "building": "automated-factory-mk01"
+    },
+    "electric-engine-unit": {
+      "recipe": "electric-engine-unit",
+      "building": "automated-factory-mk01"
+    },
+    "lubricant": {
+      "recipe": "low-distillate-to-lubricant",
+      "building": ""
+    },
+    "belt": {
+      "recipe": "belt",
+      "building": "automated-factory-mk01"
+    },
+    "small-parts-02": {
+      "recipe": "small-parts-02",
+      "building": "automated-factory-mk01"
+    },
+    "rubber": {
+      "recipe": "rubber-from-oleochemicals",
+      "building": ""
+    },
+    "oleochemicals": {
+      "recipe": "oleochemicals-3",
+      "building": ""
+    },
+    "mukmoux-fat": {
+      "recipe": "print-fat",
+      "building": ""
+    },
+    "psc": {
+      "recipe": "psc",
+      "building": ""
+    },
+    "equipment-chassi": {
+      "recipe": "equipment-chassi",
+      "building": "automated-factory-mk01"
+    },
+    "xenogenic-cells": {
+      "recipe": "xenogenic-from-meat",
+      "building": ""
+    },
+    "transport-belt": {
+      "recipe": "transport-belt",
+      "building": "automated-factory-mk01"
+    },
+    "photophore": {
+      "recipe": "full-render-trit",
+      "building": ""
+    },
+    "kevlar-coating": {
+      "recipe": "kevlar-coating",
+      "building": "automated-factory-mk01"
+    },
+    "optical-fiber": {
+      "recipe": "optical-fiber",
+      "building": "automated-factory-mk01"
+    },
+    "trits-pup": {
+      "recipe": "trits-cub-1",
+      "building": ""
+    },
+    "melamine": {
+      "recipe": "melamine-2",
+      "building": ""
+    },
+    "biomass": {
+      "recipe": "biomass-brain",
+      "building": ""
+    },
+    "tinned-cable": {
+      "recipe": "tinned-cable",
+      "building": "automated-factory-mk01"
+    },
+    "rare-earth-mud": {
+      "recipe": "rare-earth-beneficiation",
+      "building": ""
+    },
+    "fungal-substrate-02": {
+      "recipe": "fungal-substrate-02",
+      "building": "automated-factory-mk01"
+    },
+    "blood": {
+      "recipe": "ex-blo-auog",
+      "building": ""
+    },
+    "coke-oven-gas": {
+      "recipe": "redhot-coke",
+      "building": ""
+    },
+    "coal-dust": {
+      "recipe": "coal-dust3",
+      "building": ""
+    },
+    "plutonium-peroxide": {
+      "recipe": "plutonium-oxidation",
+      "building": ""
+    },
+    "ti-pulp-03": {
+      "recipe": "powdered-ti",
+      "building": ""
+    },
+    "purex-concentrate-1": {
+      "recipe": "antimony-phosphate",
+      "building": ""
+    },
+    "molten-tin": {
+      "recipe": "molten-tin-01",
+      "building": ""
+    },
+    "steel-plate": {
+      "recipe": "hotair-steel-20",
+      "building": ""
+    },
+    "iron-slime": {
+      "recipe": "classify-iron-ore-dust",
+      "building": ""
+    },
+    "sb-oxide": {
+      "recipe": "sb-oxide-02",
+      "building": ""
+    },
+    "sb-phosphate-1": {
+      "recipe": "fuel-cell-dissolve",
+      "building": ""
+    },
+    "sb-phosphate-2": {
+      "recipe": "plutonium-oxidation",
+      "building": ""
+    },
+    "ash": {
+      "recipe": "ash3",
+      "building": ""
+    },
+    "cumene": {
+      "recipe": "stripped-distillate-to-cumene",
+      "building": ""
+    },
+    "stripped-distillate": {
+      "recipe": "medium-distillate-to-stripped-distillate",
+      "building": ""
+    },
+    "glycerol": {
+      "recipe": "glycerol2",
+      "building": ""
+    },
+    "stone-brick": {
+      "recipe": "sand-brick",
+      "building": ""
+    },
+    "gravel": {
+      "recipe": "stone-to-gravel",
+      "building": ""
+    }
+  },
+  "city": {
+    "on": true,
+    "blueprint": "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",
+    "w": 116,
+    "h": 116,
+    "buffer": 4,
+    "maximize": true
+  },
+  "clocks": {
+    "1/1": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "1/3": {
+      "type": "virtual",
+      "name": "signal-K"
+    },
+    "5/2": {
+      "type": "virtual",
+      "name": "signal-C"
+    },
+    "5/8": {
+      "type": "virtual",
+      "name": "signal-deny"
+    },
+    "5/24": {
+      "type": "virtual",
+      "name": "signal-plus"
+    },
+    "1/8": {
+      "type": "virtual",
+      "name": "no-fuel"
+    },
+    "21/176": {
+      "type": "virtual",
+      "name": "no-fuel"
+    },
+    "1/12": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "21/352": {
+      "type": "virtual",
+      "name": "signal-speed"
+    },
+    "21/704": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "63/3520": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "3/5": {
+      "type": "virtual",
+      "name": "signal-apostrophe"
+    },
+    "2/5": {
+      "type": "virtual",
+      "name": "signal-slash"
+    },
+    "6/7": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "6/35": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "4/35": {
+      "type": "virtual",
+      "name": "no-fuel"
+    },
+    "1/13": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/26": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "2/65": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/35": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "7/260": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "3/260": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/130": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "20/21": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "4/5": {
+      "type": "virtual",
+      "name": "signal-quotation-mark"
+    },
+    "7/10": {
+      "type": "virtual",
+      "name": "shape-curve-3"
+    },
+    "2/3": {
+      "type": "virtual",
+      "name": "signal-L"
+    },
+    "10/21": {
+      "type": "virtual",
+      "name": "signal-A"
+    },
+    "3/10": {
+      "type": "virtual",
+      "name": "shape-diagonal-2"
+    },
+    "2/7": {
+      "type": "virtual",
+      "name": "signal-check"
+    },
+    "1/5": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "4/21": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "21/143": {
+      "type": "virtual",
+      "name": "signal-plus"
+    },
+    "1/10": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "21/286": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "42/715": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "147/2860": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/21": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "63/2860": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "21/1430": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/2": {
+      "type": "virtual",
+      "name": "signal-A"
+    },
+    "11/10": {
+      "type": "virtual",
+      "name": "signal-ampersand"
+    },
+    "5/7": {
+      "type": "virtual",
+      "name": "signal-pink"
+    },
+    "2/25": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "2/1": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "4/1": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "4/3": {
+      "type": "virtual",
+      "name": "signal-M"
+    },
+    "1/20": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "63/220": {
+      "type": "virtual",
+      "name": "signal-K"
+    },
+    "1/4": {
+      "type": "virtual",
+      "name": "signal-U"
+    },
+    "3/20": {
+      "type": "virtual",
+      "name": "signal-green"
+    },
+    "147/220": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "3/1": {
+      "type": "virtual",
+      "name": "signal-3"
+    },
+    "75/32": {
+      "type": "virtual",
+      "name": "signal-B"
+    },
+    "5/3": {
+      "type": "virtual",
+      "name": "signal-N"
+    },
+    "15/4": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "3/2": {
+      "type": "virtual",
+      "name": "signal-B"
+    },
+    "5/4": {
+      "type": "virtual",
+      "name": "signal-W"
+    },
+    "15/8": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "11/4": {
+      "type": "virtual",
+      "name": "signal-3"
+    },
+    "11/3": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "7/2": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "10/3": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "7/4": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "7/6": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "10/7": {
+      "type": "virtual",
+      "name": "signal-N"
+    },
+    "13/100": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "13/200": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "13/250": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "3/4": {
+      "type": "virtual",
+      "name": "signal-V"
+    },
+    "13/10": {
+      "type": "virtual",
+      "name": "signal-circumflex-accent"
+    },
+    "8/15": {
+      "type": "virtual",
+      "name": "signal-apostrophe"
+    },
+    "2/15": {
+      "type": "virtual",
+      "name": "signal-red"
+    },
+    "1/15": {
+      "type": "virtual",
+      "name": "signal-speed"
+    },
+    "1/6": {
+      "type": "virtual",
+      "name": "signal-plus"
+    },
+    "5/6": {
+      "type": "virtual",
+      "name": "signal-multiplication"
+    },
+    "6/5": {
+      "type": "virtual",
+      "name": "signal-ampersand"
+    },
+    "8/5": {
+      "type": "virtual",
+      "name": "signal-number-sign"
+    },
+    "51/160": {
+      "type": "virtual",
+      "name": "signal-K"
+    },
+    "3/50": {
+      "type": "virtual",
+      "name": "signal-speed"
+    },
+    "21/500": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "3/250": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "50/27": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "9/4": {
+      "type": "virtual",
+      "name": "signal-3"
+    },
+    "3/8": {
+      "type": "virtual",
+      "name": "signal-check"
+    },
+    "9/50": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "3/16": {
+      "type": "virtual",
+      "name": "signal-colon"
+    },
+    "3/35": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/40": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/80": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/175": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/350": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "9/70": {
+      "type": "virtual",
+      "name": "signal-red"
+    },
+    "4/7": {
+      "type": "virtual",
+      "name": "signal-cyan"
+    },
+    "1/30": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "3/160": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/100": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/200": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "13/60": {
+      "type": "virtual",
+      "name": "signal-U"
+    },
+    "1/24": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "1/120": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "12/5": {
+      "type": "virtual",
+      "name": "signal-3"
+    },
+    "23/8": {
+      "type": "virtual",
+      "name": "signal-3"
+    },
+    "9/10": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "5/12": {
+      "type": "virtual",
+      "name": "signal-A"
+    },
+    "15/16": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "5/16": {
+      "type": "virtual",
+      "name": "signal-K"
+    },
+    "95/24": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "17/5": {
+      "type": "virtual",
+      "name": "signal-4"
+    },
+    "35/24": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "35/48": {
+      "type": "virtual",
+      "name": "signal-2"
+    },
+    "3/40": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "87/40": {
+      "type": "virtual",
+      "name": "signal-C"
+    },
+    "25/27": {
+      "type": "virtual",
+      "name": "signal-1"
+    },
+    "493/100000": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "71/20000": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "493/200000": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "885/391853": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "181/100000": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "885/783706": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "181/200000": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "3/32": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "1/16": {
+      "type": "virtual",
+      "name": "shape-diagonal"
+    },
+    "3/80": {
+      "type": "virtual",
+      "name": "signal-left-parenthesis"
+    },
+    "13/6": {
+      "type": "virtual",
+      "name": "signal-B"
+    }
+  },
+  "uses": [
+    {
+      "from": "grade-3-ti",
+      "item": "ti-rejects",
+      "recipe": "ti-rejects-recrush"
+    },
+    {
+      "from": "grade-3-ti > ti-rejects",
+      "item": "grade-3-ti",
+      "recipe": "grade-4-ti"
+    },
+    {
+      "from": "powdered-ti",
+      "item": "ti-pulp-03",
+      "recipe": "titanium-pulp-stage-3-void"
+    },
+    {
+      "item": "black-liquor",
+      "recipe": "black-liquor"
+    },
+    {
+      "item": "sb-58-conc",
+      "recipe": "sb-oxide-02a"
+    },
+    {
+      "item": "pyrite",
+      "recipe": "p2s5"
+    },
+    {
+      "item": "coal",
+      "recipe": "redhot-coke"
+    },
+    {
+      "item": "waste-water",
+      "recipe": "waste-water-urea"
+    },
+    {
+      "item": "pu-239",
+      "recipe": "plutonium-shuffle-1",
+      "share": 0.31414868105515587
+    },
+    {
+      "item": "pu-240",
+      "recipe": "plutonium-shuffle-2"
+    },
+    {
+      "item": "pu-241",
+      "recipe": "plutonium-shuffle-4",
+      "share": 0.4449152542372881
+    },
+    {
+      "item": "pu-242",
+      "recipe": "plutonium-shuffle-3",
+      "share": 0.7969052224371374
+    },
+    {
+      "item": "pu-239",
+      "recipe": "fuelrod-mk01-1"
+    },
+    {
+      "item": "sb-phosphate-2",
+      "recipe": "purex-antimony-void"
+    },
+    {
+      "item": "purex-concentrate-1",
+      "recipe": "purex-antimony-void"
+    },
+    {
+      "item": "phosphorous-acid",
+      "recipe": "phosphoric-acid"
+    },
+    {
+      "item": "pu-242",
+      "recipe": "plutonium-shuffle-4"
+    },
+    {
+      "item": "pu-241",
+      "recipe": "plutonium-shuffle-4"
+    },
+    {
+      "item": "pu-242",
+      "recipe": "plutonium-shuffle-3"
+    },
+    {
+      "item": "pu-241",
+      "recipe": "plutonium-shuffle-1"
+    },
+    {
+      "item": "sb-oxide",
+      "recipe": "antimony-phosphate"
+    },
+    {
+      "item": "phosphoric-acid",
+      "recipe": "antimony-phosphate"
+    },
+    {
+      "item": "pu-239",
+      "recipe": "plutonium-shuffle-2"
+    },
+    {
+      "item": "pu-242",
+      "recipe": "plutonium-shuffle-3"
+    },
+    {
+      "item": "pu-241",
+      "recipe": "plutonium-shuffle-4"
+    },
+    {
+      "item": "purex-concentrate-1",
+      "recipe": "purex-antimony-void"
+    },
+    {
+      "item": "sb-hpo-pu",
+      "recipe": "plutonium-oxidation"
+    },
+    {
+      "item": "grade-2-tin",
+      "recipe": "grade-2-crush-tin"
+    },
+    {
+      "item": "tin-ore-rejects",
+      "recipe": "tin-ore-rejects"
+    },
+    {
+      "item": "iron-pulp-01",
+      "recipe": "unslimed-iron-2"
+    },
+    {
+      "item": "grade-2-iron",
+      "recipe": "grade-2-crush"
+    },
+    {
+      "item": "grade-3-iron",
+      "recipe": "grade-3-iron-processing"
+    },
+    {
+      "item": "phosphine-gas",
+      "recipe": "phosphoric-acid2"
+    },
+    {
+      "item": "u-238",
+      "recipe": "uranium-fuel-cell"
+    },
+    {
+      "item": "coke",
+      "recipe": "coal-gas-from-coke"
+    },
+    {
+      "item": "coal-gas",
+      "recipe": "syngas2"
+    },
+    {
+      "item": "grade-2-ti",
+      "recipe": "grade-2-ti-crush"
+    },
+    {
+      "item": "powdered-ti",
+      "recipe": "ti-enriched-dust"
+    },
+    {
+      "item": "ti-overflow-waste",
+      "recipe": "titanium-overflow-waste-void"
+    },
+    {
+      "item": "ti-enriched-dust",
+      "recipe": "molten-titanium-01"
+    },
+    {
+      "item": "ti-rejects",
+      "recipe": "ti-rejects-recrush"
+    }
+  ],
+  "exports": [
+    "rennea",
+    "sporopollenin",
+    "rennea-seeds",
+    "cumene",
+    "organic-solvent",
+    "soda-ash",
+    "stripped-distillate"
+  ],
+  "voids": [
+    "blood",
+    "steam",
+    "muddy-sludge"
+  ],
+  "sciencePacks": [
+    "automation-science-pack",
+    "py-science-pack-1",
+    "logistic-science-pack",
+    "military-science-pack",
+    "py-science-pack-2"
+  ],
+  "turds": {
+    "fast-wood-forestry-upgrade": "self-generation",
+    "moondrop-upgrade": "carbon-capture"
+  },
+  "chain": {
+    "steps": [
+      {
+        "item": "mechanical-parts-02",
+        "rate": 60,
+        "recipe": "mechanical-parts-02",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "electronics-mk02",
+        "rate": 10,
+        "recipe": "electronics-mk02",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "resistor2",
+        "rate": 50,
+        "recipe": "resistor2",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "cermet",
+        "rate": 37.5,
+        "recipe": "cermet",
+        "building": "hpf",
+        "modules": []
+      },
+      {
+        "item": "crude-cermet",
+        "rate": 22.5,
+        "recipe": "crude-cermet",
+        "building": "ball-mill-mk01",
+        "modules": []
+      },
+      {
+        "item": "resistor1",
+        "rate": 50,
+        "recipe": "resistor1",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "capacitor2",
+        "rate": 100,
+        "recipe": "capacitor2",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "capacitor1",
+        "rate": 100,
+        "recipe": "capacitor1",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "mosfet",
+        "rate": 133.33,
+        "recipe": "mosfet",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "nisi",
+        "rate": 66.67,
+        "recipe": "nisi",
+        "building": "gas-separator-mk01",
+        "modules": []
+      },
+      {
+        "item": "vacuum",
+        "rate": 20000,
+        "recipe": "vacuum",
+        "building": "vacuum-pump-mk01",
+        "modules": []
+      },
+      {
+        "item": "al-pulp-01",
+        "rate": 700,
+        "recipe": "al-pulp-01",
+        "building": "mixer-mk01",
+        "modules": []
+      },
+      {
+        "item": "powdered-aluminium",
+        "rate": 35,
+        "recipe": "powdered-aluminium",
+        "building": "ball-mill-mk01",
+        "modules": []
+      },
+      {
+        "item": "pcb2",
+        "rate": 6.67,
+        "recipe": "pcb2",
+        "building": "pcb-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "phenolicboard",
+        "rate": 11.11,
+        "recipe": "phenolicboard",
+        "building": "pulp-mill-mk01",
+        "modules": []
+      },
+      {
+        "item": "fiberboard",
+        "rate": 22.22,
+        "recipe": "fiberboard",
+        "building": "pulp-mill-mk01",
+        "modules": []
+      },
+      {
+        "item": "steam",
+        "rate": 2777.78,
+        "recipe": "electric-boiler-water-to-steam",
+        "building": "py-electric-boiler",
+        "modules": []
+      },
+      {
+        "item": "brake-mk02",
+        "rate": 10,
+        "recipe": "brake-mk02",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "controler-mk02",
+        "rate": 10,
+        "recipe": "controler-mk02",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "small-lamp",
+        "rate": 100,
+        "recipe": "small-lamp",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "copper-cable",
+        "rate": 300,
+        "recipe": "copper-cable",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "gearbox-mk02",
+        "rate": 10,
+        "recipe": "gearbox-mk02",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "belt",
+        "rate": 100,
+        "recipe": "belt",
+        "building": "automated-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "utility-box-mk02",
+        "rate": 10,
+        "recipe": "utility-box-mk02",
+        "building": "electronics-factory-mk01",
+        "modules": []
+      },
+      {
+        "item": "bakelite",
+        "rate": 627.78,
+        "recipe": "bakelite",
+        "building": "hpf",
+        "modules": []
+      },
+      {
+        "item": "shaft-mk02",
+        "rate": 10,
+        "recipe": "shaft-mk02",
+        "building": "casting-unit-mk01",
+        "modules": []
+      },
+      {
+        "item": "sand-casting",
+        "rate": 20,
+        "recipe": "sand-casting",
+        "building": "tar-processing-unit",
+        "modules": []
+      },
+      {
+        "item": "sand",
+        "rate": 50,
+        "recipe": "soil-washing",
+        "building": "washer",
+        "modules": []
+      },
+      {
+        "item": "soil",
+        "rate": 150,
+        "recipe": "soil",
+        "building": "soil-extractor-mk01",
+        "modules": []
+      },
+      {
+        "item": "molten-stainless-steel",
+        "rate": 1000,
+        "recipe": "molten-stainless-steel",
+        "building": "smelter-mk01",
+        "modules": []
+      },
+      {
+        "item": "molten-steel",
+        "rate": 2000,
+        "recipe": "molten-steel",
+        "building": "bof-mk01",
+        "modules": []
+      },
+      {
+        "item": "molten-iron",
+        "rate": 2000,
+        "recipe": "molten-iron-06",
+        "building": "bof-mk01",
+        "modules": []
+      },
+      {
+        "item": "unslimed-iron",
+        "rate": 37.5,
+        "recipe": "unslimed-iron",
+        "building": "hydroclassifier-mk01",
+        "modules": []
+      },
+      {
+        "item": "iron-slime",
+        "rate": 3750,
+        "recipe": "classify-iron-ore-dust",
+        "building": "hydroclassifier-mk01",
+        "modules": []
+      },
+      {
+        "item": "water",
+        "rate": 46477.78,
+        "recipe": "offshore-water",
+        "building": "offshore-pump"
+      },
+      {
+        "item": "iron-ore-dust",
+        "rate": 225,
+        "recipe": "iron-ore-dust",
+        "building": "ball-mill-mk01",
+        "modules": []
+      },
+      {
+        "item": "grade-1-iron",
+        "rate": 112.5,
+        "recipe": "grade-2-iron",
+        "building": "automated-screener-mk01",
+        "modules": []
+      },
+      {
+        "item": "processed-iron-ore",
+        "rate": 562.5,
+        "recipe": "grade-1-iron-crush",
+        "building": "jaw-crusher",
+        "modules": []
+      },
+      {
+        "item": "aromatics",
+        "rate": 69.44,
+        "recipe": "black-liquor",
+        "building": "gasifier",
+        "modules": [],
+        "uses": "* > black-liquor"
+      },
+      {
+        "item": "tailings",
+        "rate": 1250,
+        "recipe": "unslimed-iron-2",
+        "building": "hydrocyclone-mk01",
+        "modules": [],
+        "uses": "* > iron-pulp-01"
+      },
+      {
+        "item": "gravel",
+        "rate": 56.25,
+        "recipe": "grade-2-crush",
+        "building": "impact-crusher-mk01",
+        "modules": [],
+        "uses": "* > grade-2-iron"
+      },
+      {
+        "item": "grade-2-iron",
+        "rate": 56.25,
+        "recipe": "grade-3-iron-processing",
+        "building": "secondary-crusher-mk01",
+        "modules": [],
+        "uses": "* > grade-3-iron"
+      }
+    ],
+    "train": [
+      {
+        "item": "mechanical-parts-01",
+        "rate": 60,
+        "reason": "import"
+      },
+      {
+        "item": "shaft-mk01",
+        "rate": 10,
+        "reason": "import"
+      },
+      {
+        "item": "coke",
+        "rate": 793.33,
+        "reason": "import"
+      },
+      {
+        "item": "iron-ore",
+        "rate": 937.5,
+        "reason": "import"
+      },
+      {
+        "item": "borax",
+        "rate": 150,
+        "reason": "import"
+      },
+      {
+        "item": "oxygen",
+        "rate": 7069.44,
+        "reason": "import"
+      },
+      {
+        "item": "sulfur",
+        "rate": 20,
+        "reason": "import"
+      },
+      {
+        "item": "copper-plate",
+        "rate": 301.11,
+        "reason": "import"
+      },
+      {
+        "item": "nickel-plate",
+        "rate": 166.67,
+        "reason": "import"
+      },
+      {
+        "item": "niobium-plate",
+        "rate": 140,
+        "reason": "import"
+      },
+      {
+        "item": "fecr-alloy",
+        "rate": 150,
+        "reason": "import"
+      },
+      {
+        "item": "phosphate-rock",
+        "rate": 80,
+        "reason": "import"
+      },
+      {
+        "item": "cobalt-extract",
+        "rate": 153.33,
+        "reason": "import"
+      },
+      {
+        "item": "methane",
+        "rate": 1000,
+        "reason": "import"
+      },
+      {
+        "item": "creosote",
+        "rate": 200,
+        "reason": "import"
+      },
+      {
+        "item": "kevlar",
+        "rate": 30,
+        "reason": "import"
+      },
+      {
+        "item": "stainless-steel",
+        "rate": 600,
+        "reason": "import"
+      },
+      {
+        "item": "methanal",
+        "rate": 2511.11,
+        "reason": "import"
+      },
+      {
+        "item": "phenol",
+        "rate": 1883.33,
+        "reason": "import"
+      },
+      {
+        "item": "zinc-chloride",
+        "rate": 627.78,
+        "reason": "import"
+      },
+      {
+        "item": "biomass",
+        "rate": 3766.67,
+        "reason": "import"
+      },
+      {
+        "item": "advanced-circuit",
+        "rate": 60,
+        "reason": "import"
+      },
+      {
+        "item": "small-parts-02",
+        "rate": 1350,
+        "reason": "import"
+      },
+      {
+        "item": "glass",
+        "rate": 330,
+        "reason": "import"
+      },
+      {
+        "item": "utility-box-mk01",
+        "rate": 10,
+        "reason": "import"
+      },
+      {
+        "item": "aluminium-plate",
+        "rate": 416.67,
+        "reason": "import"
+      },
+      {
+        "item": "titanium-plate",
+        "rate": 250,
+        "reason": "import"
+      },
+      {
+        "item": "rubber",
+        "rate": 50,
+        "reason": "import"
+      },
+      {
+        "item": "nxsb-alloy",
+        "rate": 110,
+        "reason": "import"
+      },
+      {
+        "item": "gearbox-mk01",
+        "rate": 10,
+        "reason": "import"
+      },
+      {
+        "item": "lubricant",
+        "rate": 3500,
+        "reason": "import"
+      },
+      {
+        "item": "controler-mk01",
+        "rate": 10,
+        "reason": "import"
+      },
+      {
+        "item": "steel-plate",
+        "rate": 300,
+        "reason": "import"
+      },
+      {
+        "item": "iron-plate",
+        "rate": 116.67,
+        "reason": "import"
+      },
+      {
+        "item": "nexelit-battery",
+        "rate": 50,
+        "reason": "import"
+      },
+      {
+        "item": "eva",
+        "rate": 200,
+        "reason": "import"
+      },
+      {
+        "item": "ceramic",
+        "rate": 355.83,
+        "reason": "import"
+      },
+      {
+        "item": "cellulose",
+        "rate": 250,
+        "reason": "import"
+      },
+      {
+        "item": "aramid",
+        "rate": 200,
+        "reason": "import"
+      },
+      {
+        "item": "brake-mk01",
+        "rate": 10,
+        "reason": "import"
+      },
+      {
+        "item": "ammonia",
+        "rate": 66.67,
+        "reason": "import"
+      },
+      {
+        "item": "treated-wood",
+        "rate": 16.67,
+        "reason": "import"
+      },
+      {
+        "item": "raw-fiber",
+        "rate": 27.78,
+        "reason": "import"
+      },
+      {
+        "item": "sodium-hydroxide",
+        "rate": 23.33,
+        "reason": "import"
+      },
+      {
+        "item": "etching",
+        "rate": 55.56,
+        "reason": "import"
+      },
+      {
+        "item": "nylon-parts",
+        "rate": 22.22,
+        "reason": "import"
+      },
+      {
+        "item": "tin-plate",
+        "rate": 94.44,
+        "reason": "import"
+      },
+      {
+        "item": "ore-aluminium",
+        "rate": 175,
+        "reason": "import"
+      },
+      {
+        "item": "lime",
+        "rate": 70,
+        "reason": "import"
+      },
+      {
+        "item": "phosphoric-acid",
+        "rate": 210,
+        "reason": "import"
+      },
+      {
+        "item": "sulfuric-acid",
+        "rate": 3333.33,
+        "reason": "import"
+      },
+      {
+        "item": "reo",
+        "rate": 166.67,
+        "reason": "import"
+      },
+      {
+        "item": "sic",
+        "rate": 100,
+        "reason": "import"
+      },
+      {
+        "item": "plastic-bar",
+        "rate": 100,
+        "reason": "import"
+      },
+      {
+        "item": "silicon",
+        "rate": 133.33,
+        "reason": "import"
+      },
+      {
+        "item": "heavy-n",
+        "rate": 133.33,
+        "reason": "import"
+      },
+      {
+        "item": "light-n",
+        "rate": 133.33,
+        "reason": "import"
+      },
+      {
+        "item": "p-dope",
+        "rate": 133.33,
+        "reason": "import"
+      },
+      {
+        "item": "tinned-cable",
+        "rate": 400,
+        "reason": "import"
+      },
+      {
+        "item": "boric-acid",
+        "rate": 4625,
+        "reason": "import"
+      },
+      {
+        "item": "molybdenum-ore",
+        "rate": 13.5,
+        "reason": "import"
+      },
+      {
+        "item": "ore-nickel",
+        "rate": 22.5,
+        "reason": "import"
+      },
+      {
+        "item": "solder",
+        "rate": 16.67,
+        "reason": "import"
+      },
+      {
+        "item": "epoxy",
+        "rate": 33.33,
+        "reason": "import"
+      },
+      {
+        "item": "rayon",
+        "rate": 50,
+        "reason": "import"
+      },
+      {
+        "item": "heavy-oil",
+        "rate": 2000,
+        "reason": "import"
+      }
+    ],
+    "loops": []
+  },
+  "foretold": "Foretelling: about 90/min of mechanical-parts-02 fits (6 machines). 60/min needs about 19,958 tiles of its 51,670 (a block of about 162 × 162).",
+  "result": {
+    "status": "Trying 32.7/min of mechanical-parts-02 (3 machines)… Foretold: about 15/min. Fits so far: 17.7/min. Best: 54 machines, 228×228 tiles. No starvation.",
+    "map": "City block 236 × 236 · buffer 4 · factory 228 × 228 · 17.7/min · 49,279 empty · 610 bends · score 51,719",
+    "subBlocks": [
+      {
+        "item": "mechanical-parts-02",
+        "machines": 2,
+        "copies": 1,
+        "box": "211,4 21×30"
+      },
+      {
+        "item": "electronics-mk02",
+        "machines": 1,
+        "copies": 1,
+        "box": "198,50 8×13"
+      },
+      {
+        "item": "resistor2",
+        "machines": 1,
+        "copies": 1,
+        "box": "173,134 7×11"
+      },
+      {
+        "item": "cermet",
+        "machines": 1,
+        "copies": 1,
+        "box": "145,157 10×11"
+      },
+      {
+        "item": "crude-cermet",
+        "machines": 1,
+        "copies": 1,
+        "box": "122,162 8×9"
+      },
+      {
+        "item": "resistor1",
+        "machines": 1,
+        "copies": 1,
+        "box": "148,144 7×8"
+      },
+      {
+        "item": "capacitor2",
+        "machines": 1,
+        "copies": 1,
+        "box": "172,96 8×11"
+      },
+      {
+        "item": "capacitor1",
+        "machines": 1,
+        "copies": 1,
+        "box": "148,119 7×7"
+      },
+      {
+        "item": "mosfet",
+        "machines": 1,
+        "copies": 1,
+        "box": "173,80 7×15"
+      },
+      {
+        "item": "nisi",
+        "machines": 2,
+        "copies": 1,
+        "box": "139,60 16×13"
+      },
+      {
+        "item": "vacuum",
+        "machines": 1,
+        "copies": 1,
+        "box": "126,69 4×4"
+      },
+      {
+        "item": "al-pulp-01",
+        "machines": 1,
+        "copies": 1,
+        "box": "141,127 14×12"
+      },
+      {
+        "item": "powdered-aluminium",
+        "machines": 1,
+        "copies": 1,
+        "box": "122,152 8×9"
+      },
+      {
+        "item": "pcb2",
+        "machines": 1,
+        "copies": 1,
+        "box": "170,120 10×13"
+      },
+      {
+        "item": "phenolicboard",
+        "machines": 1,
+        "copies": 1,
+        "box": "148,101 7×11"
+      },
+      {
+        "item": "fiberboard",
+        "machines": 1,
+        "copies": 1,
+        "box": "121,127 9×11"
+      },
+      {
+        "item": "steam",
+        "machines": 1,
+        "copies": 1,
+        "box": "106,135 6×5"
+      },
+      {
+        "item": "brake-mk02",
+        "machines": 1,
+        "copies": 1,
+        "box": "82,8 9×12"
+      },
+      {
+        "item": "controler-mk02",
+        "machines": 2,
+        "copies": 1,
+        "box": "98,17 14×24"
+      },
+      {
+        "item": "small-lamp",
+        "machines": 1,
+        "copies": 1,
+        "box": "82,31 9×11"
+      },
+      {
+        "item": "copper-cable",
+        "machines": 1,
+        "copies": 1,
+        "box": "63,28 9×9"
+      },
+      {
+        "item": "gearbox-mk02",
+        "machines": 2,
+        "copies": 1,
+        "box": "189,4 17×15"
+      },
+      {
+        "item": "belt",
+        "machines": 1,
+        "copies": 1,
+        "box": "171,4 9×9"
+      },
+      {
+        "item": "utility-box-mk02",
+        "machines": 2,
+        "copies": 1,
+        "box": "118,45 12×19"
+      },
+      {
+        "item": "bakelite",
+        "machines": 3,
+        "copies": 1,
+        "box": "54,4 18×23"
+      },
+      {
+        "item": "shaft-mk02",
+        "machines": 2,
+        "copies": 1,
+        "box": "188,37 18×12"
+      },
+      {
+        "item": "sand-casting",
+        "machines": 1,
+        "copies": 1,
+        "box": "165,41 15×15"
+      },
+      {
+        "item": "sand",
+        "machines": 1,
+        "copies": 1,
+        "box": "144,34 11×10"
+      },
+      {
+        "item": "soil",
+        "machines": 1,
+        "copies": 1,
+        "box": "120,27 10×9"
+      },
+      {
+        "item": "molten-stainless-steel",
+        "machines": 1,
+        "copies": 1,
+        "box": "164,57 16×22"
+      },
+      {
+        "item": "molten-steel",
+        "machines": 1,
+        "copies": 1,
+        "box": "141,74 14×13"
+      },
+      {
+        "item": "molten-iron",
+        "machines": 1,
+        "copies": 1,
+        "box": "118,103 12×12"
+      },
+      {
+        "item": "unslimed-iron",
+        "machines": 1,
+        "copies": 1,
+        "box": "100,111 12×12"
+      },
+      {
+        "item": "iron-slime",
+        "machines": 1,
+        "copies": 1,
+        "box": "79,118 12×11"
+      },
+      {
+        "item": "water",
+        "machines": 1,
+        "copies": 1,
+        "box": "68,105 4×4"
+      },
+      {
+        "item": "iron-ore-dust",
+        "machines": 3,
+        "copies": 1,
+        "box": "52,118 20×8"
+      },
+      {
+        "item": "grade-1-iron",
+        "machines": 2,
+        "copies": 1,
+        "box": "16,101 10×21"
+      },
+      {
+        "item": "processed-iron-ore",
+        "machines": 2,
+        "copies": 1,
+        "box": "4,93 10×20"
+      },
+      {
+        "item": "aromatics",
+        "machines": 1,
+        "copies": 1,
+        "box": "217,35 15×9"
+      },
+      {
+        "item": "tailings",
+        "machines": 1,
+        "copies": 1,
+        "box": "100,124 12×10"
+      },
+      {
+        "item": "gravel",
+        "machines": 1,
+        "copies": 1,
+        "box": "41,111 8×8"
+      },
+      {
+        "item": "grade-2-iron",
+        "machines": 1,
+        "copies": 1,
+        "box": "29,103 9×9"
+      }
+    ]
+  }
+}

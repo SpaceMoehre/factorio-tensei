@@ -682,6 +682,28 @@
         "entities": 1294,
         "hash": "e5ac4598c277"
       }
+    },
+    {
+      "name": "mechanical-parts-236",
+      "file": "mechanical-parts-236.json",
+      "what": "Py mechanical parts 2 among 99 Fixtures in 236², 42 Sub-Blocks: a try at 2 machines routes ~1.3 s a candidate and runs out of time (belts with no path); a void's start spots scanned every tile, a belt tree's thousands of starts overflowed Math.min(...)",
+      "K": 20,
+      "tier": "full",
+      "timeout": 3600,
+      "result": {
+        "secs": 559.7,
+        "tries": 16,
+        "rate": 15,
+        "machines": 1,
+        "failure": null,
+        "delivered": 15,
+        "valid": true,
+        "starving": 0,
+        "riding": 0,
+        "bounds": "228x228",
+        "entities": 9462,
+        "hash": "594c60ca75aa"
+      }
     }
   ]
 }
