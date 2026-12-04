@@ -85,6 +85,10 @@ v2 routed every belt of every Sub-Block for every candidate, so a big chain took
 - **Default modules:** a Recipe Selection that names no modules plans with the step's default ones (a Py farm full of its first plant or animal), as the app starts it.
 - **Unchanged:** planning, flows, routes and Belt Merge rules, validity rules, the simulation (lane capacities now come from the routed Modules), blueprint encoding, the map.
 
+## v121: A Goal beside its consumers in parts (implemented)
+
+A Goal step with consumers, more than a belt together, is parted by consumer, the Goal keeping its own output (plan.js partByConsumer; Py stone/brick/gravel/sand 116² yellow belts: 205.71 → 218.57/min; ADR 0136).
+
 ## v120: Filling below a quarter machine (implemented)
 
 Where no Count fits yet, Filling goes down to a fortieth of a machine, not a quarter (maximize.js planner; Py oleochemicals 116²: none fit → 656.25/min; ADR 0135).

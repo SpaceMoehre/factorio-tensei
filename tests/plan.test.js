@@ -150,3 +150,26 @@ test('Parted by Consumer: a producer of more than a belt for several Sub-Blocks 
   assert.equal(partByConsumer(one, pyCatalog, settings), one);
   assert.equal(partByConsumer(parted, pyCatalog, settings), parted);
 });
+
+// A Goal's own output beside a consumer's take, more than a belt together (ADR 0136): Py iron
+// sticks 800 a minute as a Goal and bolts taking 400 more: the consumer's part, the Goal the rest.
+test('Parted by Consumer: a Goal with a consumer, more than a belt together, leaves the Goal its own output', async () => {
+  const pyCatalog = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8'));
+  const { expandChain } = await import('../js/chain.js');
+  const { buildFlows } = await import('../js/flows.js');
+  const { partByConsumer } = await import('../js/plan.js');
+  const settings = { belt: 'transport-belt' };
+  const selections = Object.fromEntries(['bolts', 'iron-stick'].map(item => [item, { recipe: item, building: 'automated-factory-mk01' }]));
+  const entries = expandChain([{ item: 'iron-stick', rate: 800 }, { item: 'bolts', rate: 200 }], pyCatalog, { made: ['iron-stick'], selections }).entries;
+  const before = buildFlows(planSubBlocks(entries, pyCatalog, settings), 900);
+  const taken = before.internal.filter(e => e.item === 'iron-stick').reduce((sum, e) => sum + e.rate, 0);
+  assert.ok(taken > 0 && 800 + taken > 900, `${taken} taken`);
+  const parted = partByConsumer(entries, pyCatalog, settings);
+  const plan = planSubBlocks(parted, pyCatalog, settings);
+  const sticks = plan.filter(s => s.item === 'iron-stick');
+  assert.equal(sticks.length, 2);
+  const flows = buildFlows(plan, 900);
+  assert.ok(Math.abs(sticks.reduce((sum, s) => sum + s.rate, 0) - (800 + taken)) < 1e-6);
+  assert.ok(flows.sideOutput.some(o => o.item === 'iron-stick' && Math.abs(o.rate - 800) < 1e-6));
+  assert.ok(flows.internal.filter(e => e.item === 'iron-stick').every(e => e.rate <= 900 + 1e-6));
+});

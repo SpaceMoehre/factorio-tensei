@@ -127,14 +127,18 @@ export function partByConsumer(entries, catalog, logistics) {
   const named = (sb, key) => Object.values(sb[key] ?? {}).map(v => (typeof v === 'object' ? v.from : v));
   plan.forEach((sb, i) => {
     const edges = flows.internal.filter(e => e.from === i && e.item === sb.item);
-    const plain = !sb.use && sb.outputs.length === 1 && sb.outputs[0].type === 'item' && !sb.extra && !sb.joins && !sb.feeds && !sb.exports
-      && !flows.sideOutput.some(o => o.item === sb.item) && !flows.feedback.some(e => e.from === i || e.to === i)
+    // (A Goal's own output beside what its consumers take, more than a belt carries together: the
+    // consumers' parts, the Goal what is left for the train, ADR 0136.)
+    const left = flows.sideOutput.filter(o => o.item === sb.item).reduce((sum, o) => sum + o.rate, 0);
+    const plain = !sb.use && sb.outputs.filter(o => o.type === 'item').length === 1 && sb.outputs.find(o => o.name === sb.item)?.type === 'item' && (left <= 1e-6 ? sb.outputs.length === 1 : !edges.some(e => plan[e.to].balancer)) && !sb.extra && !sb.joins && !sb.feeds && !sb.exports
+      && !flows.feedback.some(e => e.from === i || e.to === i)
       && !plan.some(s => ['joins', 'feeds', 'topUp'].some(key => named(s, key).includes(i)));
-    if (!plain || edges.length < 2 || new Set(edges.map(e => e.to)).size < edges.length) return;
-    if (!(edges.reduce((sum, e) => sum + e.rate, 0) > belt + 1e-6)) return;
+    if (!plain || edges.length < (left > 1e-6 ? 1 : 2) || new Set(edges.map(e => e.to)).size < edges.length) return;
+    if (!(edges.reduce((sum, e) => sum + e.rate, 0) + left > belt + 1e-6)) return;
     parted = true;
+    if (left > 1e-6) out[i].goal = { ...out[i].goal, rate: left };
     edges.forEach((e, k) => {
-      const at = k ? out.push({ ...entries[i], goal: { ...entries[i].goal } }) - 1 : i;
+      const at = k || left > 1e-6 ? out.push({ ...entries[i], goal: { ...entries[i].goal } }) - 1 : i;
       out[at].goal = { ...out[at].goal, rate: e.rate, part: true };
       out[e.to].goal = { ...out[e.to].goal, from: { ...out[e.to].goal.from, [sb.item]: at } };
     });

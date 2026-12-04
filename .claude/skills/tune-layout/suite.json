@@ -660,6 +660,28 @@
         "entities": 1911,
         "hash": "4e7e02bbb213"
       }
+    },
+    {
+      "name": "stone-sand-116",
+      "file": "stone-sand-116.json",
+      "what": "Py stone, stone brick, gravel and sand 60/min each, yellow belts, 116²: the sand Goal beside the stone brick take is more than a belt together, parted by consumer; rich-clay into one machine past a belt still unsolved",
+      "K": 20,
+      "tier": "full",
+      "timeout": 1800,
+      "result": {
+        "secs": 88.9,
+        "tries": 15,
+        "rate": 205.71,
+        "machines": 5,
+        "failure": null,
+        "delivered": 205.71,
+        "valid": true,
+        "starving": 0,
+        "riding": 0,
+        "bounds": "105x76",
+        "entities": 1294,
+        "hash": "e5ac4598c277"
+      }
     }
   ]
 }
