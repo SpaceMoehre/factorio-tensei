@@ -313,7 +313,8 @@ test('Maximize tries the lowest miss above the best again with other seeds, not 
 // at 5.3125 followed, the first fitting and passed over.
 test('Maximize tries no other seed above a best the sorting phase kept below what fit: Py coke', async () => {
   const shipped = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url), 'utf8'));
-  const setup = JSON.parse(readFileSync(new URL('./fixtures/coke-116.json', import.meta.url), 'utf8'));
+  // (Without clock signals: the sorting phase is what it is about, not the inserters of a clock, ADR 0138.)
+  const setup = { ...JSON.parse(readFileSync(new URL('./fixtures/coke-116.json', import.meta.url), 'utf8')), clocks: {} };
   const { goals, choices, logistics: py } = setupOf(setup, shipped);
   const site = siteOf(readCityBlock(await decodeBlueprint(setup.city.blueprint), shipped), setup.city.buffer);
   const run = maximize(goals, shipped, py, { ...choices, site, seed: 1, maxCandidates: 20, budgetMs: 1e12, annexes: false, starving: false });

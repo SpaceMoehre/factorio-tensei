@@ -268,6 +268,8 @@ export function buildCore(sb, building, links, variant, env) {
     // row` tiles out, the machine's first tile `row` tiles in.
     const short = reach.long && env.rightAngle && spec.customVectors ? { pickup: a.depth - reach.row, insert: reach.row } : null;
     const rate = inserterRate(spec, reach.turn, env.handSize, short);
+    // (With Inserter Clocks, what the machines move at full speed: a pulse a swing, ADR 0138.)
+    const boost = env.clocked ? sb.fullSpeed ?? 1 : 1;
     const isOutput = outputOf(a.belt.routeIds);
     const items = a.belt.routeIds.flatMap(id => routeItems(sb, env.routes[id], isOutput));
     // A Two-Way Output's belt row carries what the variant plans for its row (load), else an
@@ -278,7 +280,7 @@ export function buildCore(sb, building, links, variant, env) {
     return {
       r: a.r, belt: a.belt, depth: a.depth, side: a.side, share: a.share, drop: a.drop,
       spec, rate, short, free: env.rightAngle && spec.customVectors, isOutput, items, demand, id: belts.indexOf(a.belt),
-      needed: a.drop ? 0 : Math.max(1, Math.ceil(demand / rate - 1e-9)), twin: false,
+      needed: a.drop ? 0 : Math.max(1, Math.ceil(demand * boost / rate - 1e-9)), twin: false,
       insY: faceY(a.r, a.side, reach.row), beltY: faceY(a.r, a.side, a.depth), columns: [],
       // (What each machine's inserters and tiles of it carry, made once for all of them: read
       // only, as the lists each had were.)
@@ -295,7 +297,7 @@ export function buildCore(sb, building, links, variant, env) {
     const twin = access.some(a => a.drop && a.belt === s.belt && a.r !== s.r);
     const sure = Math.max(0, env.laneCapacity - (counts[s.r] - 1) * s.demand);
     s.twin = twin;
-    if (env.rightAngle && !twin) s.needed = Math.ceil(Math.max(0, s.demand - sure) / s.rate - 1e-9);
+    if (env.rightAngle && !twin) s.needed = Math.ceil(Math.max(0, s.demand * (env.clocked ? sb.fullSpeed ?? 1 : 1) - sure) / s.rate - 1e-9);
   }
   // An output belt's drops pick their lanes (Drop Offset), but a lane fills by whole inserters,
   // each carrying its share of what its machine makes: enough of them that they split onto the
@@ -788,8 +790,9 @@ export function buildCore(sb, building, links, variant, env) {
     // choosing (Drop Offset; a Head-on Belt's always): whole inserters onto the two lanes.
     const fits = () => {
       const rates = inserters.map(i => i.rate);
-      if (isOutput && env.rightAngle) return onTwoLanes(rates, env.laneCapacity) >= demand - 1e-9;
-      return rates.reduce((sum, r) => sum + r, 0) >= demand - 1e-9;
+      const full = demand * (env.clocked ? sb.fullSpeed ?? 1 : 1);
+      if (isOutput && env.rightAngle) return onTwoLanes(rates, env.laneCapacity) >= demand - 1e-9 && rates.reduce((sum, r) => sum + r, 0) >= full - 1e-9;
+      return rates.reduce((sum, r) => sum + r, 0) >= full - 1e-9;
     };
     const length = v => Math.hypot(v.x, v.y);
     if (line.kind === 'side') {

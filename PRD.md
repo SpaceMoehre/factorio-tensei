@@ -85,6 +85,10 @@ v2 routed every belt of every Sub-Block for every candidate, so a big chain took
 - **Default modules:** a Recipe Selection that names no modules plans with the step's default ones (a Py farm full of its first plant or animal), as the app starts it.
 - **Unchanged:** planning, flows, routes and Belt Merge rules, validity rules, the simulation (lane capacities now come from the routed Modules), blueprint encoding, the map.
 
+## v123: Inserters fast enough for their clock (implemented)
+
+With a signal chosen for any Inserter Clock, a belt's inserters are counted for the machines' full speed, the speed the clock runs at, so none misses a pulse still turning (setup.js clocked, design.js fullSpeed, core.js slots; ADR 0138).
+
 ## v122: Router starts without scans (implemented)
 
 A void's start spots from the block's free tiles summed once; the least of a belt tree's starts in a loop, not as arguments (router.js voidStarts, leastOf; Py mechanical parts 2, 236²; ADR 0137).

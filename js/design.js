@@ -60,7 +60,8 @@ export function context(entries, catalog, logistics, site = null) {
   const lane = laneRate(catalog, logistics.belt);
   const flows = buildFlows(plan, beltRate(catalog, logistics.belt), apart);
   const routes = buildRoutes(plan, flows, lane, apart, { city: Boolean(site) });
-  plan.forEach((sb, i) => { sb.headroom = spareSpeed(sb, i, routes, lane); });
+  // (The machines' full speed kept: an Inserter Clock runs at it, ADR 0138.)
+  plan.forEach((sb, i) => { sb.fullSpeed ??= sb.headroom; sb.headroom = spareSpeed(sb, i, routes, lane); });
   const env = {
     routes, inserters,
     // 90° inserters need custom vectors: the toggle, and a prototype that allows them.
@@ -70,6 +71,9 @@ export function context(entries, catalog, logistics, site = null) {
     laneCapacity: lane,
     // Items per swing: 1, more with inserter capacity research.
     handSize: Math.max(1, Math.floor(logistics.handSize ?? 1)),
+    // Inserter Clocks in use: each inserter swings once a pulse of a clock at the machines' full speed, so it must
+    // be fast enough for that, else it misses every second pulse (ADR 0138).
+    clocked: logistics.clocked === true,
   };
   // (The room a belt balancer will stand in kept free east of the inner area, ADR 0092.)
   return { plan, flows, routes, catalog, logistics, env, site };

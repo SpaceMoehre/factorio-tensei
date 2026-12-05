@@ -107,3 +107,17 @@ test('a machine\'s output inserters share only the products they move', async ()
   assert.ok(Math.abs(perSecond('iron-oxide') - machines * 6 / 8) < 1e-9, `${perSecond('iron-oxide')} iron oxide/s`);
   assert.ok(Math.abs(perSecond('ree-concentrate') - machines * 10 / 8) < 1e-9, `${perSecond('ree-concentrate')} ree concentrate/s`);
 });
+
+// An inserter swings once a pulse of its clock, which runs at the machines' full speed: it must be
+// fast enough for that, else it misses every second pulse still turning (ADR 0138). Gears at 100 a
+// minute in 2 machines of 90 each: the machines at 56%, their clock at 100%.
+test('with Inserter Clocks every inserter is fast enough for its clock', () => {
+  const load = clocked => {
+    const entries = [{ goal: { item: 'iron-gear-wheel', rate: 100 }, selection: { recipe: 'iron-gear-wheel', building: 'assembling-machine-2' } }];
+    const block = solve(entries, catalog, { ...logistics, rightAngle: false, handSize: 1, ...(clocked ? { clocked } : {}) });
+    const { of } = clocksOf(block, catalog, 1);
+    return [...of].map(([e, key]) => { const [s, sec] = key.split('/').map(Number); return s / sec / (e.rate / 60); });
+  };
+  assert.ok(Math.max(...load(false)) > 1 + 1e-9, 'without clocks one inserter is short');
+  assert.ok(Math.max(...load(true)) <= 1 + 1e-9, `${Math.max(...load(true))} of what its inserter swings`);
+});

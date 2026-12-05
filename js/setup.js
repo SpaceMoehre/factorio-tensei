@@ -113,5 +113,7 @@ export function setupFrom(state) {
   const goals = state.goals.filter(g => g.item && g.rate > 0);
   // The Goals' items that ask for a belt balancer built into the factory (ADR 0092), with the rest of what lays it out.
   const balance = goals.filter(g => g.balance).map(g => g.item);
+  // (Inserter Clocks in use: a signal chosen for a clock, ADR 0138.)
+  if (Object.keys(state.clocks ?? {}).length) logistics.clocked = true;
   return { goals, choices: { made, selections, uses, exports, voids, ...(sciencePacks ? { sciencePacks } : {}), ...(turds ? { turds } : {}) }, logistics: balance.length ? { ...logistics, balance } : logistics, budget, city: state.city };
 }

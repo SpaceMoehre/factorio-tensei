@@ -229,18 +229,18 @@
       "tier": "full",
       "timeout": 3600,
       "result": {
-        "secs": 302.3,
-        "tries": 12,
-        "rate": 2520,
-        "machines": 7,
+        "secs": 98.2,
+        "tries": 16,
+        "rate": 1734.06,
+        "machines": 5,
         "failure": null,
-        "delivered": 2520,
+        "delivered": 1734.06,
         "valid": true,
         "starving": 0,
-        "riding": 2,
-        "bounds": "110x109",
-        "entities": 3089,
-        "hash": "3a3bd83092f2"
+        "riding": 0,
+        "bounds": "110x102",
+        "entities": 2626,
+        "hash": "e1a037a4bd70"
       }
     },
     {
@@ -603,18 +603,18 @@
       "tier": "fast",
       "timeout": 1800,
       "result": {
-        "secs": 63.6,
-        "tries": 14,
-        "rate": 598.76,
+        "secs": 84,
+        "tries": 12,
+        "rate": 606.9,
         "machines": 1,
         "failure": null,
-        "delivered": 598.76,
+        "delivered": 606.9,
         "valid": true,
         "starving": 0,
         "riding": 0,
-        "bounds": "106x106",
-        "entities": 1799,
-        "hash": "932b45443019"
+        "bounds": "109x110",
+        "entities": 2626,
+        "hash": "31d2c3e6b0f9"
       }
     },
     {
@@ -669,18 +669,18 @@
       "tier": "full",
       "timeout": 1800,
       "result": {
-        "secs": 88.9,
-        "tries": 15,
-        "rate": 205.71,
-        "machines": 5,
+        "secs": 131,
+        "tries": 17,
+        "rate": 287.99,
+        "machines": 7,
         "failure": null,
-        "delivered": 205.71,
+        "delivered": 287.99,
         "valid": true,
         "starving": 0,
         "riding": 0,
-        "bounds": "105x76",
-        "entities": 1294,
-        "hash": "e5ac4598c277"
+        "bounds": "105x106",
+        "entities": 2069,
+        "hash": "4fc9faae7120"
       }
     },
     {
@@ -691,18 +691,18 @@
       "tier": "full",
       "timeout": 3600,
       "result": {
-        "secs": 559.7,
-        "tries": 16,
-        "rate": 15,
-        "machines": 1,
+        "secs": 704.8,
+        "tries": 19,
+        "rate": 17.34,
+        "machines": 2,
         "failure": null,
-        "delivered": 15,
+        "delivered": 17.34,
         "valid": true,
         "starving": 0,
         "riding": 0,
         "bounds": "228x228",
-        "entities": 9462,
-        "hash": "594c60ca75aa"
+        "entities": 9127,
+        "hash": "9c863301d0fc"
       }
     }
   ]
