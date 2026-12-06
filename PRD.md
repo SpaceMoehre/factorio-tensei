@@ -85,6 +85,10 @@ v2 routed every belt of every Sub-Block for every candidate, so a big chain took
 - **Default modules:** a Recipe Selection that names no modules plans with the step's default ones (a Py farm full of its first plant or animal), as the app starts it.
 - **Unchanged:** planning, flows, routes and Belt Merge rules, validity rules, the simulation (lane capacities now come from the routed Modules), blueprint encoding, the map.
 
+## v124: A fluid topped up by a second maker (implemented)
+
+A valved fluid the biggest maker covers short is topped up by another step making the rest, through a top-up valve, instead of an import by train while that step's byproduct leaves by train (chain.js `topUpOf`; Py nuclear sample, purex concentrate 1; ADR 0139).
+
 ## v123: Inserters fast enough for their clock (implemented)
 
 With a signal chosen for any Inserter Clock, a belt's inserters are counted for the machines' full speed, the speed the clock runs at, so none misses a pulse still turning (setup.js clocked, design.js fullSpeed, core.js slots; ADR 0138).

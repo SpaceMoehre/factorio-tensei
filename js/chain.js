@@ -632,13 +632,19 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
     if (!fluid && takers.some(t => feeds(t, from.key)) && !goals.some(g => g.item === from.key)
       && [...solid].reduce((sum, name) => sum + makes(from.key, name) * ratesOf(from.key), 0) > lane * (1 + 1e-9)) continue;
     const rate = part ? from.rate : input.rate;
-    if (part) Object.assign(input, { rate: input.rate - from.rate, topUp: from.key, ...(closed ? { fill: true } : {}) });
+    // (The rest of a fluid the one making most covers short: a step making that much beyond what
+    // is taken back brings it into the top-up valve, not the train, ADR 0139.)
+    const rest = input.rate - from.rate;
+    const second = part && !closed && rest > 1e-9 ? makers.slice(1).find(m => m.rate >= rest * (1 - 1e-9)) : null;
+    if (second) trainInputs.delete(item);
+    else if (part) Object.assign(input, { rate: input.rate - from.rate, topUp: from.key, ...(closed ? { fill: true } : {}) });
     else trainInputs.delete(item);
     for (const k of takers) {
       stepOf(k).byTrain.delete(item);
       takesFrom.set(k, { ...takesFrom.get(k), [item]: from.key });
     }
     recycled.push({ item, from: from.key, into: takers, rate, spare: part ? 0 : Math.max(0, from.rate - input.rate), ...(fluid && valved ? { valve: true } : {}), ...(closed ? { closed } : {}) });
+    if (second) recycled.push({ item, from: second.key, into: [from.key], rate: rest, spare: 0, topUpOf: from.key });
   }
   // (A fluid fed back: the steps taking it take it from the step whose byproduct it is.)
   for (const s of supplies.filter(s => s.valve)) {
@@ -676,6 +682,7 @@ function expand(goals, catalog, { made = [], selections = {}, uses = [], science
     const topUp = [
       ...supplies.filter(s => s.valve && s.from === key).map(s => [s.item, { from: entryOf.get(s.item), rate: s.takers ? Math.max(0, takenAt(s) - s.per * rates[at.get(key)]) : rates[at.get(s.item)] }]),
       ...[...trainInputs.values()].filter(t => t.topUp === key).map(t => [t.item, { from: 'side-input', rate: t.rate }]),
+      ...recycled.filter(r => r.topUpOf === key).map(r => [r.item, { from: entryOf.get(r.from), rate: r.rate }]),
     ];
     const products = new Set(productsOf(key).map(p => p.name));
     const out = exports.filter(i => i === itemOf(key));

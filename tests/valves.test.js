@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { expandChain } from '../js/chain.js';
+import { setupOf } from '../js/setup.js';
 import { planner, attempt } from '../js/maximize.js';
 import { siteOf } from '../js/city.js';
 import { simulate } from '../js/sim.js';
@@ -80,4 +81,20 @@ test('an item the user wants leaving by train too: a splitter giving its consume
     assert.ok(block.routes[r.fedBy].exported === 'copper-cable');
     assert.equal(r.sink, 'side-output');
   }
+});
+
+test('a fluid the step making most of it covers short: another step making the rest tops it up, none comes by train and leaves by train at once (ADR 0139)', () => {
+  // Py pu-238 loop: the antimony phosphate step makes 34454.6 a minute of purex concentrate 1, the
+  // scrubber takes 51681.9, and the sb-oxide Use makes 17227.3 more.
+  const { goals, choices, logistics } = setupOf(JSON.parse(readFileSync(new URL('./fixtures/purex-loop.json', import.meta.url), 'utf8')), shipped);
+  const chain = expandChain(goals, shipped, { ...choices, logistics });
+  const item = 'purex-concentrate-1';
+  assert.equal(chain.trainInputs.some(t => t.item === item), false);
+  assert.equal(chain.byproducts.some(b => b.item === item), false);
+  const top = chain.recycled.find(r => r.item === item && r.topUpOf);
+  assert.equal(top.into[0], 'sb-hpo-pu');
+  const entry = chain.entries.find(e => e.goal.item === 'sb-hpo-pu').goal;
+  assert.equal(entry.topUp[item].from, chain.entries.findIndex(e => e.use?.key === top.from));
+  assert.ok(Math.abs(entry.topUp[item].rate - top.rate) < 1e-6);
+  assert.ok(Math.abs(top.rate - 17227.29) < 0.01);
 });
